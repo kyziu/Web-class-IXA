@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Kelas Digital — Multi-Halaman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast / Notifikasi -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navbar Utama -->
+  <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand / Identitas Kelas -->
+      <button type="button" onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="nav-class-name" class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">IX A</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100">
+              PORTAL AKTIF
+            </span>
+          </div>
+          <p id="nav-academic-year" class="text-xs text-slate-500 font-medium">Tahun Ajaran 2026/2027</p>
+        </div>
+      </button>
+
+      <!-- Navigasi Desktop -->
+      <div class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70">
+        <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+          <i class="fa-solid fa-house"></i> Beranda
+        </button>
+        <button type="button" data-nav="jadwal" onclick="navigateTo('jadwal')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-regular fa-calendar-days"></i> Jadwal &amp; Piket
+        </button>
+        <button type="button" data-nav="siswa" onclick="navigateTo('siswa')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-users"></i> Data Siswa
+        </button>
+        <button type="button" data-nav="tugas" onclick="navigateTo('tugas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-bullhorn"></i> Tugas &amp; Info
+        </button>
+        <button type="button" data-nav="kas" onclick="navigateTo('kas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-wallet"></i> Kas Kelas
+        </button>
+        <button type="button" data-nav="pengaturan" onclick="navigateTo('pengaturan')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-gear"></i> Pengaturan
+        </button>
+      </div>
+
+      <!-- Aksi Cepat Kanan -->
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openModal('modal-pengumuman')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200/70 transition">
+          <i class="fa-solid fa-plus"></i> Info Baru
+        </button>
+        <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Mobile -->
+    <div id="mobile-menu" class="lg:hidden border-t border-slate-200/70 bg-white px-4 py-3 hidden">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button type="button" data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-indigo-600 text-white shadow-sm">
+          <i class="fa-solid fa-house w-4"></i> Beranda
+        </button>
+        <button type="button" data-nav="jadwal" onclick="navigateTo('jadwal')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-regular fa-calendar-days w-4"></i> Jadwal &amp; Piket
+        </button>
+        <button type="button" data-nav="siswa" onclick="navigateTo('siswa')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-users w-4"></i> Data Siswa
+        </button>
+        <button type="button" data-nav="tugas" onclick="navigateTo('tugas')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-bullhorn w-4"></i> Tugas &amp; Info
+        </button>
+        <button type="button" data-nav="kas" onclick="navigateTo('kas')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-wallet w-4"></i> Kas Kelas
+        </button>
+        <button type="button" data-nav="pengaturan" onclick="navigateTo('pengaturan')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-gear w-4"></i> Pengaturan
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-16">
+
+    <!-- ==================== HALAMAN 1: BERANDA ==================== -->
+    <section id="page-beranda" class="page-section space-y-6 page-enter">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 text-white p-6 sm:p-8 shadow-xl hero-pattern relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold backdrop-blur-sm">
+              <i class="fa-regular fa-clock text-amber-300"></i>
+              <span id="live-date-label">Senin, 30 November 2026</span>
+            </div>
+            <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Selamat Datang di Portal Kelas IX A</h1>
+            <p id="hero-subtitle" class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              Pusat informasi jadwal pelajaran, daftar piket, data anggota kelas, tugas harian, serta transparansi kas kelas secara real-time.
+            </p>
+          </div>
+          <div class="bg-white/15 border border-white/20 backdrop-blur-md rounded-2xl p-4 sm:p-5 shrink-0 space-y-2 min-w-[240px]">
+            <p class="text-[11px] uppercase tracking-wider font-bold text-indigo-200">Wali Kelas</p>
+            <p id="hero-homeroom" class="text-base sm:text-lg font-bold">Ika Lauziyah S.Pd.I</p>
+            <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-indigo-100">
+              <span>Ruang Kelas</span>
+              <span id="hero-room" class="font-bold text-white">Gedung B - Lt. 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Statistik Ringkas -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="navigateTo('siswa')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Siswa</span>
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i class="fa-solid fa-users"></i>
+            </div>
+          </div>
+          <p id="stat-total-siswa" class="text-2xl font-extrabold text-slate-900">0</p>
+          <p class="text-xs text-slate-500 mt-1">Anggota kelas aktif</p>
+        </div>
+
+        <div onclick="navigateTo('tugas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tugas &amp; Info</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-bullhorn"></i>
+            </div>
+          </div>
+          <p id="stat-total-info" class="text-2xl font-extrabold text-slate-900">0</p>
+          <p class="text-xs text-slate-500 mt-1">Papan pengumuman kelas</p>
+        </div>
+
+        <div onclick="navigateTo('kas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saldo Kas</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+          </div>
+          <p id="stat-saldo-kas" class="text-xl sm:text-2xl font-extrabold text-emerald-600">Rp 0</p>
+          <p class="text-xs text-slate-500 mt-1">Transparansi kas kelas</p>
+        </div>
+
+        <div onclick="navigateTo('jadwal')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Jadwal Hari Ini</span>
+            <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <i class="fa-regular fa-calendar-check"></i>
+            </div>
+          </div>
+          <p id="stat-jadwal-hari" class="text-lg sm:text-xl font-extrabold text-slate-900">Senin</p>
+          <p id="stat-piket-hari" class="text-xs text-slate-500 mt-1 truncate">Piket: -</p>
+        </div>
+      </div>
+
+      <!-- Ringkasan Informasi Terbaru -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-extrabold text-slate-900">Pengumuman &amp; Tugas Terbaru</h2>
+            <button type="button" onclick="navigateTo('tugas')" class="text-xs font-bold text-indigo-600 hover:underline">Lihat Semua</button>
+          </div>
+          <div id="beranda-info-list" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="text-base font-extrabold text-slate-900">Petugas Piket Hari Ini</h2>
+            <button type="button" onclick="navigateTo('jadwal')" class="text-xs font-bold text-indigo-600 hover:underline">Jadwal</button>
+          </div>
+          <div id="beranda-piket-list" class="space-y-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: JADWAL & PIKET ==================== -->
+    <section id="page-jadwal" class="page-section space-y-6 page-enter hidden">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Jadwal Pelajaran</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Pilih hari untuk melihat susunan mata pelajaran.</p>
+          </div>
+          <div id="day-tabs" class="flex flex-wrap gap-1.5 bg-slate-100 p-1 rounded-xl"></div>
+        </div>
+        <div id="schedule-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <h2 class="text-xl font-extrabold text-slate-900 mb-1">Jadwal Piket Harian</h2>
+        <p class="text-xs text-slate-500 mb-5">Pembagian kelompok kebersihan dan kerapian kelas.</p>
+        <div id="piket-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: DATA SISWA ==================== -->
+    <section id="page-siswa" class="page-section space-y-6 page-enter hidden">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Data Siswa</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Daftar anggota kelas beserta peran dan status.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="relative">
+              <i class="fa-solid fa-magnifying-glass text-xs text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+              <input id="search-siswa" type="text" oninput="renderSiswa()" placeholder="Cari nama atau absen..." class="pl-9 pr-4 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-56">
+            </div>
+            <button type="button" onclick="openModal('modal-siswa')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+              <i class="fa-solid fa-user-plus"></i> Tambah Siswa
+            </button>
+          </div>

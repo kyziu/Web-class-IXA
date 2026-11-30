@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Kelas Digital — IX A</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f8fafc;
+      background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+      background-size: 20px 20px;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .page-enter {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-pattern {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Toast / Notifikasi Non-Alert -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navbar Utama -->
+  <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <!-- Brand / Identitas Kelas -->
+      <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-graduation-cap text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="nav-class-name" class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">IX A</span>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100">
+              PORTAL AKTIF
+            </span>
+          </div>
+          <p id="nav-academic-year" class="text-xs text-slate-500 font-medium">Tahun Ajaran 2026/2027</p>
+        </div>
+      </button>
+
+      <!-- Navigasi Desktop (Multi-Halaman) -->
+      <div class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+          <i class="fa-solid fa-house"></i> Beranda
+        </button>
+        <button data-nav="jadwal" onclick="navigateTo('jadwal')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-regular fa-calendar-days"></i> Jadwal &amp; Piket
+        </button>
+        <button data-nav="siswa" onclick="navigateTo('siswa')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-users"></i> Data Siswa
+        </button>
+        <button data-nav="tugas" onclick="navigateTo('tugas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-bullhorn"></i> Tugas &amp; Info
+        </button>
+        <button data-nav="kas" onclick="navigateTo('kas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-wallet"></i> Kas Kelas
+        </button>
+        <button data-nav="pengaturan" onclick="navigateTo('pengaturan')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+          <i class="fa-solid fa-gear"></i> Pengaturan
+        </button>
+      </div>
+
+      <!-- Aksi Cepat Kanan -->
+      <div class="flex items-center gap-2">
+        <button onclick="openModal('modal-pengumuman')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200/70 transition">
+          <i class="fa-solid fa-plus"></i> Info Baru
+        </button>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigasi Mobile -->
+    <div id="mobile-menu" class="lg:hidden border-t border-slate-200/70 bg-white px-4 py-3 hidden">
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-indigo-600 text-white shadow-sm">
+          <i class="fa-solid fa-house w-4"></i> Beranda
+        </button>
+        <button data-nav="jadwal" onclick="navigateTo('jadwal')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-regular fa-calendar-days w-4"></i> Jadwal &amp; Piket
+        </button>
+        <button data-nav="siswa" onclick="navigateTo('siswa')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-users w-4"></i> Data Siswa
+        </button>
+        <button data-nav="tugas" onclick="navigateTo('tugas')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-bullhorn w-4"></i> Tugas &amp; Info
+        </button>
+        <button data-nav="kas" onclick="navigateTo('kas')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-wallet w-4"></i> Kas Kelas
+        </button>
+        <button data-nav="pengaturan" onclick="navigateTo('pengaturan')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+          <i class="fa-solid fa-gear w-4"></i> Pengaturan
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Utama -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-16">
+
+    <!-- ==================== HALAMAN 1: BERANDA ==================== -->
+    <section id="page-beranda" class="page-section space-y-6 page-enter">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 text-white p-6 sm:p-8 shadow-xl hero-pattern relative overflow-hidden">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold backdrop-blur-sm">
+              <i class="fa-regular fa-clock text-amber-300"></i>
+              <span id="live-date-label">Senin, 30 November 2026</span>
+            </div>
+            <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Selamat Datang di Portal Kelas IX A</h1>
+            <p id="hero-subtitle" class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+              Pusat informasi jadwal pelajaran, daftar piket, data anggota kelas, tugas harian, serta transparansi kas kelas secara real-time.
+            </p>
+          </div>
+          <div class="bg-white/15 border border-white/20 backdrop-blur-md rounded-2xl p-4 sm:p-5 shrink-0 space-y-2 min-w-[240px]">
+            <p class="text-[11px] uppercase tracking-wider font-bold text-indigo-200">Wali Kelas</p>
+            <p id="hero-homeroom" class="text-base sm:text-lg font-bold">Ika Lauziyah S.Pd.I</p>
+            <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-indigo-100">
+              <span>Ruang Kelas</span>
+              <span id="hero-room" class="font-bold text-white">Gedung B - Lt. 2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Statistik Ringkas -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="navigateTo('siswa')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Siswa</span>
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i class="fa-solid fa-users"></i>
+            </div>
+          </div>
+          <p id="stat-total-siswa" class="text-2xl font-extrabold text-slate-900">32 Siswa</p>
+          <p class="text-xs text-slate-500 mt-1">15 Putra • 17 Putri</p>
+        </div>
+
+        <div onclick="navigateTo('tugas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tugas Aktif</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+          </div>
+          <p id="stat-total-tugas" class="text-2xl font-extrabold text-slate-900">0 Tugas</p>
+          <p class="text-xs text-slate-500 mt-1">Klik untuk cek tenggat</p>
+        </div>
+
+        <div onclick="navigateTo('kas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saldo Kas</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+          </div>
+          <p id="stat-saldo-kas" class="text-2xl font-extrabold text-emerald-600">Rp 0</p>
+          <p class="text-xs text-slate-500 mt-1">Transparansi bendahara</p>
+        </div>
+
+        <div onclick="navigateTo('jadwal')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
+          <div class="flex items-center justify-between mb-3">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Piket Hari Ini</span>
+            <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+              <i class="fa-solid fa-broom"></i>
+            </div>
+          </div>
+          <p id="stat-piket-hari" class="text-lg font-extrabold text-slate-900 truncate">Regu Senin</p>
+          <p id="stat-piket-anggota" class="text-xs text-slate-500 mt-1 truncate">5 petugas piket</p>
+        </div>
+      </div>
+
+      <!-- Grid Ringkasan Beranda -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Jadwal Hari Ini -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                <i class="fa-regular fa-calendar-check"></i>
+              </div>
+              <div>
+                <h2 class="font-bold text-slate-900 text-base">Jadwal Pelajaran Hari Ini</h2>
+                <p id="beranda-jadwal-hari" class="text-xs text-slate-500">Senin</p>
+              </div>
+            </div>
+            <button onclick="navigateTo('jadwal')" class="text-xs font-bold text-indigo-600 hover:underline">Lihat Semua &rarr;</button>
+          </div>
+          <div id="beranda-jadwal-list" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <!-- Pengumuman & Piket -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <i class="fa-solid fa-bullhorn text-indigo-600"></i> Info &amp; Tugas Terbaru
+              </h2>
+              <button onclick="navigateTo('tugas')" class="text-xs font-bold text-indigo-600 hover:underline">Semua</button>
+            </div>
+            <div id="beranda-info-list" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
+                <i class="fa-solid fa-sparkles text-amber-500"></i> Petugas Piket Hari Ini
+              </h2>
+            </div>
+            <div id="beranda-piket-list" class="flex flex-wrap gap-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 2: JADWAL & PIKET ==================== -->
+    <section id="page-jadwal" class="page-section space-y-6 page-enter hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Jadwal Pelajaran &amp; Regu Piket</h1>
+          <p class="text-sm text-slate-500">Pilih hari untuk melihat mata pelajaran dan petugas piket kebersihan kelas.</p>
+        </div>
+        <div id="day-selector" class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/90">
+            <h2 id="jadwal-selected-title" class="font-bold text-slate-900">Jadwal Hari Senin</h2>
+            <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100">Kurikulum Merdeka</span>
+          </div>
+          <div id="jadwal-detail-list" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4 h-fit">
+          <div class="flex items-center gap-2.5">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i class="fa-solid fa-broom"></i>
+            </div>
+            <div>
+              <h2 id="piket-selected-title" class="font-bold text-slate-900">Regu Piket Senin</h2>
+              <p class="text-xs text-slate-500">Hadir 15 menit sebelum bel masuk</p>
+            </div>
+          </div>
+          <ul id="piket-detail-list" class="space-y-2"></ul>
+          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-800 space-y-1">
+            <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i> Tugas Utama Piket:</p>
+            <p>Menyapu lantai, menghapus papan tulis, merapikan meja guru, dan memastikan tempat sampah kosong sebelum pulang.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 3: DATA SISWA ==================== -->
+    <section id="page-siswa" class="page-section space-y-6 page-enter hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Daftar Anggota &amp; Struktur Kelas</h1>
+          <p class="text-sm text-slate-500">Data pengurus inti dan seluruh siswa kelas IX A.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="relative w-full sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input id="search-siswa" oninput="renderSiswa()" type="text" placeholder="Cari nama / jabatan..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <button onclick="openModal('modal-siswa')" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold shadow-sm transition">
+            <i class="fa-solid fa-user-plus"></i> Tambah
+          </button>
+        </div>
+      </div>
+
+      <!-- Pengurus Inti -->
+      <div id="pengurus-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Tabel Siswa -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/90 border-b border-slate-200/70 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                <th class="py-3.5 px-5">No</th>
+                <th class="py-3.5 px-5">Nama Lengkap</th>
+                <th class="py-3.5 px-5">L/P</th>
+                <th class="py-3.5 px-5">Jabatan</th>
+                <th class="py-3.5 px-5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="siswa-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 4: TUGAS & INFO ==================== -->
+    <section id="page-tugas" class="page-section space-y-6 page-enter hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Tugas &amp; Papan Pengumuman</h1>
+          <p class="text-sm text-slate-500">Catat pekerjaan rumah, proyek kelompok, dan informasi penting kelas.</p>
+        </div>
+        <button onclick="openModal('modal-pengumuman')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold shadow-sm transition w-fit">
+          <i class="fa-solid fa-plus"></i> Tambah Tugas / Info
+        </button>
+      </div>
+
+      <div id="tugas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- ==================== HALAMAN 5: KAS KELAS ==================== -->
+    <section id="page-kas" class="page-section space-y-6 page-enter hidden">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Laporan Kas Kelas</h1>
+          <p class="text-sm text-slate-500">Catatan pemasukan iuran mingguan dan pengeluaran kebutuhan kelas.</p>
+        </div>
+        <button onclick="openModal('modal-kas')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold shadow-sm transition w-fit">
+          <i class="fa-solid fa-plus"></i> Catat Transaksi
+        </button>
+      </div>
+
+      <!-- Ringkasan Saldo -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Pemasukan</p>
+          <p id="kas-total-masuk" class="text-2xl font-extrabold text-emerald-600 mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Pengeluaran</p>
+          <p id="kas-total-keluar" class="text-2xl font-extrabold text-rose-600 mt-1">Rp 0</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-indigo-200/90 shadow-sm bg-indigo-50/30">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Saldo Akhir</p>
+          <p id="kas-saldo-akhir" class="text-2xl font-extrabold text-slate-900 mt-1">Rp 0</p>
+        </div>
+      </div>
+
+      <!-- Riwayat Transaksi -->
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-100">
+          <h2 class="font-bold text-slate-900">Riwayat Transaksi Kas</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50/90 border-b border-slate-200/70 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
+                <th class="py-3.5 px-5">Tanggal</th>
+                <th class="py-3.5 px-5">Keterangan</th>
+                <th class="py-3.5 px-5">Jenis</th>
+                <th class="py-3.5 px-5 text-right">Nominal</th>
+                <th class="py-3.5 px-5 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="kas-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HALAMAN 6: PENGATURAN ==================== -->
+    <section id="page-pengaturan" class="page-section space-y-6 page-enter hidden">
+      <div>
+        <h1 class="text-2xl font-extrabold text-slate-900">Pengaturan Identitas Portal</h1>
+        <p class="text-sm text-slate-500">Sesuaikan nama kelas, tahun ajaran, wali kelas, dan ruang kelas.</p>
+      </div>
+
+      <div class="max-w-2xl bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kelas</label>
+            <input id="set-class-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tahun Ajaran</label>
+            <input id="set-academic-year" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Wali Kelas</label>
+            <input id="set-homeroom" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Ruang Kelas</label>
+            <input id="set-room" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+          <button onclick="resetPortalData()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition">
+            <i class="fa-solid fa-rotate-left mr-1"></i> Reset ke Data Awal
+          </button>
+          <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold shadow-sm transition">
+            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Perubahan
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-6 text-center text-xs text-slate-500">
+    <p class="font-semibold text-slate-700">Portal Kelas Digital <span id="footer-class-name">IX A</span></p>
+    <p class="mt-1">Dibuat untuk memudahkan koordinasi belajar, piket, dan informasi kelas.</p>
+  </footer>
+
+  <!-- ==================== MODAL TAMBAH INFO / TUGAS ==================== -->
+  <div id="modal-pengumuman" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-900">Tambah Tugas / Info Baru</h3>
+        <button onclick="closeModal('modal-pengumuman')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+          <select id="input-info-kategori" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="Tugas">Tugas Pelajaran</option>
+            <option value="Pengumuman">Pengumuman Kelas</option>
+            <option value="Ulangan">Ulangan / Kuis</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Judul / Mata Pelajaran</label>
+          <input id="input-info-judul" type="text" placeholder="Contoh: PR Matematika Bab 3" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tenggat / Tanggal</label>
+          <input id="input-info-tenggat" type="text" placeholder="Contoh: Kamis, 3 Desember 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
+          <textarea id="input-info-deskripsi" rows="3" placeholder="Tuliskan rincian tugas atau informasi..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-pengumuman')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+        <button onclick="addInfo()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH SISWA ==================== -->
+  <div id="modal-siswa" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-900">Tambah Anggota Kelas</h3>
+        <button onclick="closeModal('modal-siswa')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+          <input id="input-siswa-nama" type="text" placeholder="Nama lengkap siswa" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Kelamin</label>
+          <select id="input-siswa-jk" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="L">Laki-laki (L)</option>
+            <option value="P">Perempuan (P)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jabatan / Peran</label>
+          <input id="input-siswa-jabatan" type="text" value="Anggota" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-siswa')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+        <button onclick="addSiswa()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Tambah Siswa</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH KAS ==================== -->
+  <div id="modal-kas" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-lg text-slate-900">Catat Transaksi Kas</h3>
+        <button onclick="closeModal('modal-kas')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Transaksi</label>
+          <select id="input-kas-jenis" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="masuk">Pemasukan (+)</option>
+            <option value="keluar">Pengeluaran (-)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
+          <input id="input-kas-ket" type="text" placeholder="Contoh: Iuran Kas Mingguan / Beli Spidol" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp)</label>
+          <input id="input-kas-nominal" type="number" placeholder="10000" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+          <input id="input-kas-tanggal" type="text" value="30 Nov 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modal-kas')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+        <button onclick="addKas()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Simpan Transaksi</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'portal_kelas_ixa_v1';
+
+    const defaultState = {
+      settings: {
+        className: 'IX A',
+        academicYear: 'Tahun Ajaran 2026/2027',
+        homeroom: 'Ika Lauziyah S.Pd.I',
+        room: 'Gedung B - Lt. 2'
+      },
+      jadwal: {
+        Senin: [
+          { jam: '07:00 - 07:45', mapel: 'Upacara Bendera & Pembinaan Wali Kelas', guru: 'Ika Lauziyah S.Pd.I' },
+          { jam: '07:45 - 09:15', mapel: 'Matematika', guru: 'Ahmad Fauzi, S.Pd' },
+          { jam: '09:30 - 11:00', mapel: 'Bahasa Indonesia', guru: 'Siti Aminah, M.Pd' },
+          { jam: '11:00 - 12:30', mapel: 'Pendidikan Agama Islam', guru: 'Ika Lauziyah S.Pd.I' }
+        ],
+        Selasa: [
+          { jam: '07:00 - 08:30', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Budi Santoso, S.Si' },
+          { jam: '08:30 - 10:00', mapel: 'Bahasa Inggris', guru: 'Rina Marlina, S.Pd' },
+          { jam: '10:15 - 11:45', mapel: 'Pendidikan Pancasila', guru: 'Dedi Kurniawan, S.Pd' },
+          { jam: '11:45 - 13:00', mapel: 'Informatika', guru: 'Rizky Pratama, S.Kom' }
+        ],
+        Rabu: [
+          { jam: '07:00 - 08:30', mapel: 'Ilmu Pengetahuan Sosial (IPS)', guru: 'Nurul Hidayah, S.Pd' },
+          { jam: '08:30 - 10:00', mapel: 'Matematika', guru: 'Ahmad Fauzi, S.Pd' },
+          { jam: '10:15 - 11:45', mapel: 'Seni Budaya', guru: 'Dewi Lestari, S.Sn' },
+          { jam: '11:45 - 13:00', mapel: 'Bimbingan Konseling', guru: 'Hendra Wijaya, S.Pd' }
+        ],
+        Kamis: [
+          { jam: '07:00 - 08:30', mapel: 'PJOK', guru: 'Fajar Nugroho, S.Or' },
+          { jam: '08:30 - 10:00', mapel: 'Bahasa Inggris', guru: 'Rina Marlina, S.Pd' },
+          { jam: '10:15 - 11:45', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Budi Santoso, S.Si' },
+          { jam: '11:45 - 13:00', mapel: 'Bahasa Jawa', guru: 'Sri Wahyuni, S.Pd' }
+        ],
+        Jumat: [
+          { jam: '07:00 - 07:45', mapel: 'Jumat Bersih & Literasi Pagi', guru: 'Tim Kesiswaan' },
+          { jam: '07:45 - 09:15', mapel: 'Bahasa Indonesia', guru: 'Siti Aminah, M.Pd' },
+          { jam: '09:30 - 11:00', mapel: 'Prakarya & Proyek P5', guru: 'Tim Fasilitator P5' }
+        ]
+      },
+      piket: {
+        Senin: ['Aditya Pratama', 'Aisyah Putri', 'Bagas Saputra', 'Citra Kirana', 'Dani Ramdani'],
+        Selasa: ['Eka Wulandari', 'Farel Alfarizi', 'Gita Nirmala', 'Hafiz Maulana', 'Intan Permata'],
+        Rabu: ['Jihan Aulia', 'Kevin Wijaya', 'Laila Rahmawati', 'M. Iqbal', 'Nadia Safitri'],
+        Kamis: ['Oki Setiawan', 'Putri Maharani', 'Rafi Akbar', 'Salsa Nabila', 'Tariq Aziz'],
+        Jumat: ['Umar Faruq', 'Vina Melati', 'Wahyu Hidayat', 'Zahra Amalia', 'Zaki Mubarok']
+      },
+      siswa: [
+        { nama: 'Aditya Pratama', jk: 'L', jabatan: 'Ketua Kelas' },
+        { nama: 'Aisyah Putri', jk: 'P', jabatan: 'Wakil Ketua' },
+        { nama: 'Nadia Safitri', jk: 'P', jabatan: 'Sekretaris' },
+        { nama: 'Salsa Nabila', jk: 'P', jabatan: 'Bendahara' },
+        { nama: 'Bagas Saputra', jk: 'L', jabatan: 'Seksi Kebersihan' },
+        { nama: 'Citra Kirana', jk: 'P', jabatan: 'Seksi Keamanan' },
+        { nama: 'Dani Ramdani', jk: 'L', jabatan: 'Anggota' },
+        { nama: 'Eka Wulandari', jk: 'P', jabatan: 'Anggota' },
+        { nama: 'Farel Alfarizi', jk: 'L', jabatan: 'Anggota' },
+        { nama: 'Gita Nirmala', jk: 'P', jabatan: 'Anggota' },
+        { nama: 'Hafiz Maulana', jk: 'L', jabatan: 'Anggota' },
+        { nama: 'Intan Permata', jk: 'P', jabatan: 'Anggota' }
+      ],
+      info: [
+        {
+          id: 1,
+          kategori: 'Tugas',
+          judul: 'Matematika — Latihan Persamaan Kuadrat',
+          tenggat: 'Rabu, 2 Desember 2026',
+          deskripsi: 'Kerjakan soal halaman 78 nomor 1 sampai 10 di buku tugas lengkap dengan cara penyelesaiannya.'
+        },
+        {
+          id: 2,
+          kategori: 'Pengumuman',
+          judul: 'Persiapan Class Meeting Semester Ganjil',
+          tenggat: 'Jumat, 4 Desember 2026',
+          deskripsi: 'Perwakilan lomba futsal, catur, dan poster digital harap menyetorkan nama ke Ketua Kelas.'
+        },
+        {
+          id: 3,
+          kategori: 'Ulangan',
+          judul: 'Penilaian Harian IPA Bab Listrik Dinamis',
+          tenggat: 'Kamis, 3 Desember 2026',
+          deskripsi: 'Pelajari rangkaian seri-paralel serta perhitungan daya listrik.'
+        }
+      ],
+      kas: [
+        { id: 1, tanggal: '02 Nov 2026', keterangan: 'Saldo Awal Kas Bulan November', jenis: 'masuk', nominal: 250000 },
+        { id: 2, tanggal: '09 Nov 2026', keterangan: 'Iuran Kas Mingguan (32 Siswa)', jenis: 'masuk', nominal: 160000 },
+        { id: 3, tanggal: '14 Nov 2026', keterangan: 'Beli Spidol Boardmarker & Penghapus', jenis: 'keluar', nominal: 35000 },
+        { id: 4, tanggal: '23 Nov 2026', keterangan: 'Iuran Kas Mingguan (30 Siswa)', jenis: 'masuk', nominal: 150000 },
+        { id: 5, tanggal: '26 Nov 2026', keterangan: 'Beli Sapu Lantai & Kemoceng', jenis: 'keluar', nominal: 45000 }
+      ]
+    };
+
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultState);
+    let selectedDay = 'Senin';
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'danger'
+        ? 'bg-rose-600 text-white'
+        : 'bg-slate-900 text-white';
+      el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto page-enter`;
+      el.innerHTML = `<i class="fa-solid ${type === 'danger' ? 'fa-circle-exclamation' : 'fa-circle-check'} text-emerald-400"></i> <span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.remove('page-enter');
+        void target.offsetWidth;
+        target.classList.add('page-enter');
+      }
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        const isActive = btn.dataset.nav === pageId;
+        if (isActive) {
+          btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      document.getElementById('mobile-menu').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function applySettingsUI() {
+      const s = state.settings;
+      document.getElementById('nav-class-name').textContent = s.className;
+      document.getElementById('nav-academic-year').textContent = s.academicYear;
+      document.getElementById('hero-title').textContent = `Selamat Datang di Portal Kelas ${s.className}`;
+      document.getElementById('hero-homeroom').textContent = s.homeroom;
+      document.getElementById('hero-room').textContent = s.room;
+      document.getElementById('footer-class-name').textContent = s.className;
+
+      document.getElementById('set-class-name').value = s.className;
+      document.getElementById('set-academic-year').value = s.academicYear;
+      document.getElementById('set-homeroom').value = s.homeroom;
+      document.getElementById('set-room').value = s.room;
+    }
+
+    function saveSettings() {
+      state.settings.className = document.getElementById('set-class-name').value.trim() || 'IX A';
+      state.settings.academicYear = document.getElementById('set-academic-year').value.trim() || 'Tahun Ajaran 2026/2027';
+      state.settings.homeroom = document.getElementById('set-homeroom').value.trim() || 'Ika Lauziyah S.Pd.I';
+      state.settings.room = document.getElementById('set-room').value.trim() || 'Gedung B - Lt. 2';
+      saveState();
+      applySettingsUI();
+      showToast('Pengaturan kelas berhasil disimpan');
+    }
+
+    function resetPortalData() {
+      state = structuredClone(defaultState);
+      saveState();
+      renderAll();
+      showToast('Data portal dikembalikan ke awal');
+    }
+
+    function renderBeranda() {
+      const hariAktif = 'Senin';
+      const jadwalHariIni = state.jadwal[hariAktif] || [];
+      const piketHariIni = state.piket[hariAktif] || [];
+
+      const totalMasuk = state.kas.filter(k => k.jenis === 'masuk').reduce((a, b) => a + b.nominal, 0);
+      const totalKeluar = state.kas.filter(k => k.jenis === 'keluar').reduce((a, b) => a + b.nominal, 0);
+      const saldo = totalMasuk - totalKeluar;
+
+      document.getElementById('stat-total-siswa').textContent = `${state.siswa.length} Siswa`;
+      document.getElementById('stat-total-tugas').textContent = `${state.info.length} Item`;
+      document.getElementById('stat-saldo-kas').textContent = formatRupiah(saldo);
+      document.getElementById('stat-piket-hari').textContent = `Regu ${hariAktif}`;
+      document.getElementById('stat-piket-anggota').textContent = `${piketHariIni.length} petugas piket`;
+
+      document.getElementById('beranda-jadwal-hari').textContent = hariAktif;
+      document.getElementById('beranda-jadwal-list').innerHTML = jadwalHariIni.map((item, idx) => `
+        <div class="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+          <div class="flex items-center gap-3.5">
+            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+            <div>
+              <p class="font-bold text-sm text-slate-900">${item.mapel}</p>
+              <p class="text-xs text-slate-500">${item.guru}</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">${item.jam}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('beranda-info-list').innerHTML = state.info.slice(0, 3).map(item => `
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">${item.kategori}</span>
+            <span class="text-[11px] text-slate-400">${item.tenggat}</span>
+          </div>
+          <p class="font-bold text-xs text-slate-900">${item.judul}</p>
+          <p class="text-xs text-slate-500 line-clamp-2">${item.deskripsi}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('beranda-piket-list').innerHTML = piketHariIni.map(nama => `
+        <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/80 text-xs font-semibold">${nama}</span>
+      `).join('');
+    }
+
+    function renderJadwalPage() {
+      const days = Object.keys(state.jadwal);
+      document.getElementById('day-selector').innerHTML = days.map(day => `
+        <button onclick="selectDay('${day}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${selectedDay === day ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
+          ${day}
+        </button>
+      `).join('');
+
+      document.getElementById('jadwal-selected-title').textContent = `Jadwal Hari ${selectedDay}`;
+      document.getElementById('piket-selected-title').textContent = `Regu Piket ${selectedDay}`;
+
+      const list = state.jadwal[selectedDay] || [];
+      document.getElementById('jadwal-detail-list').innerHTML = list.map((item, i) => `
+        <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/80 transition">
+          <div class="flex items-start sm:items-center gap-3.5">
+            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 font-extrabold text-xs flex items-center justify-center shrink-0">${i + 1}</div>
+            <div>
+              <p class="font-bold text-sm text-slate-900">${item.mapel}</p>
+              <p class="text-xs text-slate-500"><i class="fa-regular fa-user mr-1"></i> ${item.guru}</p>
+            </div>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold w-fit">
+            <i class="fa-regular fa-clock text-indigo-600"></i> ${item.jam}
+          </span>
+        </div>
+      `).join('');
+
+      const piketList = state.piket[selectedDay] || [];
+      document.getElementById('piket-detail-list').innerHTML = piketList.map((nama, idx) => `
+        <li class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs font-bold text-slate-800">
+          <span>${idx + 1}. ${nama}</span>
+          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Aktif</span>
+        </li>
+      `).join('');
+    }
+
+    function selectDay(day) {
+      selectedDay = day;
+      renderJadwalPage();
+    }
+
+    function renderSiswa() {
+      const keyword = (document.getElementById('search-siswa').value || '').toLowerCase();
+      const pengurus = state.siswa.filter(s => s.jabatan.toLowerCase() !== 'anggota').slice(0, 4);
+
+      document.getElementById('pengurus-grid').innerHTML = pengurus.map(p => `
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">
+            ${p.nama.charAt(0)}
+          </div>
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${p.jabatan}</span>
+            <p class="font-bold text-sm text-slate-900 truncate">${p.nama}</p>
+          </div>
+        </div>
+      `).join('');
+
+      const filtered = state.siswa.filter(s =>
+        s.nama.toLowerCase().includes(keyword) || s.jabatan.toLowerCase().includes(keyword)
+      );
+
+      document.getElementById('siswa-table-body').innerHTML = filtered.map((s, idx) => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3.5 px-5 font-semibold text-slate-500">${idx + 1}</td>
+          <td class="py-3.5 px-5 font-bold text-slate-900">${s.nama}</td>
+          <td class="py-3.5 px-5">
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold ${s.jk === 'L' ? 'bg-indigo-50 text-indigo-700' : 'bg-rose-50 text-rose-700'}">${s.jk}</span>
+          </td>
+          <td class="py-3.5 px-5">
+            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${s.jabatan !== 'Anggota' ? 'bg-amber-50 text-amber-800 border border-amber-200/80' : 'bg-slate-100 text-slate-600'}">${s.jabatan}</span>
+          </td>
+          <td class="py-3.5 px-5 text-right">
+            <button onclick="deleteSiswa(${idx})" class="text-slate-400 hover:text-rose-600 transition text-xs" title="Hapus">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addSiswa() {
+      const nama = document.getElementById('input-siswa-nama').value.trim();
+      const jk = document.getElementById('input-siswa-jk').value;
+      const jabatan = document.getElementById('input-siswa-jabatan').value.trim() || 'Anggota';
+      if (!nama) return showToast('Nama siswa wajib diisi', 'danger');
+
+      state.siswa.push({ nama, jk, jabatan });
+      saveState();
+      document.getElementById('input-siswa-nama').value = '';
+      closeModal('modal-siswa');
+      renderAll();
+      showToast('Siswa baru berhasil ditambahkan');
+    }
+
+    function deleteSiswa(index) {
+      state.siswa.splice(index, 1);
+      saveState();
+      renderAll();
+      showToast('Data siswa dihapus');
+    }
+
+    function renderTugas() {
+      const badgeStyles = {
+        Tugas: 'bg-amber-100 text-amber-800',
+        Pengumuman: 'bg-indigo-100 text-indigo-700',
+        Ulangan: 'bg-rose-100 text-rose-700'
+      };
+
+      document.getElementById('tugas-grid').innerHTML = state.info.map(item => `
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeStyles[item.kategori] || 'bg-slate-100 text-slate-700'}">${item.kategori}</span>
+              <button onclick="deleteInfo(${item.id})" class="text-slate-400 hover:text-rose-600 text-xs" title="Hapus">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+            <h3 class="font-bold text-base text-slate-900 leading-snug">${item.judul}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.deskripsi}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+            <i class="fa-regular fa-calendar text-indigo-600"></i>
+            <span>${item.tenggat}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addInfo() {
+      const kategori = document.getElementById('input-info-kategori').value;
+      const judul = document.getElementById('input-info-judul').value.trim();
+      const tenggat = document.getElementById('input-info-tenggat').value.trim() || 'Segera';
+      const deskripsi = document.getElementById('input-info-deskripsi').value.trim();
+      if (!judul) return showToast('Judul wajib diisi', 'danger');
+
+      state.info.unshift({
+        id: Date.now(),
+        kategori,
+        judul,
+        tenggat,
+        deskripsi: deskripsi || 'Tidak ada keterangan tambahan.'
+      });
+      saveState();
+      document.getElementById('input-info-judul').value = '';
+      document.getElementById('input-info-tenggat').value = '';
+      document.getElementById('input-info-deskripsi').value = '';
+      closeModal('modal-pengumuman');
+      renderAll();
+      showToast('Informasi baru berhasil dipublikasikan');
+    }
+
+    function deleteInfo(id) {
+      state.info = state.info.filter(i => i.id !== id);
+      saveState();
+      renderAll();
+      showToast('Item berhasil dihapus');
+    }
+
+    function renderKas() {
+      const totalMasuk = state.kas.filter(k => k.jenis === 'masuk').reduce((a, b) => a + b.nominal, 0);
+      const totalKeluar = state.kas.filter(k => k.jenis === 'keluar').reduce((a, b) => a + b.nominal, 0);
+      const saldo = totalMasuk - totalKeluar;
+
+      document.getElementById('kas-total-masuk').textContent = formatRupiah(totalMasuk);
+      document.getElementById('kas-total-keluar').textContent = formatRupiah(totalKeluar);
+      document.getElementById('kas-saldo-akhir').textContent = formatRupiah(saldo);
+
+      document.getElementById('kas-table-body').innerHTML = state.kas.map(k => `
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3.5 px-5 text-xs font-semibold text-slate-500">${k.tanggal}</td>
+          <td class="py-3.5 px-5 font-bold text-slate-900">${k.keterangan}</td>
+          <td class="py-3.5 px-5">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${k.jenis === 'masuk' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">
+              ${k.jenis === 'masuk' ? 'Pemasukan' : 'Pengeluaran'}
+            </span>
+          </td>
+          <td class="py-3.5 px-5 text-right font-extrabold ${k.jenis === 'masuk' ? 'text-emerald-600' : 'text-rose-600'}">
+            ${k.jenis === 'masuk' ? '+' : '-'} ${formatRupiah(k.nominal)}
+          </td>
+          <td class="py-3.5 px-5 text-right">
+            <button onclick="deleteKas(${k.id})" class="text-slate-400 hover:text-rose-600 text-xs" title="Hapus">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function addKas() {
+      const jenis = document.getElementById('input-kas-jenis').value;
+      const keterangan = document.getElementById('input-kas-ket').value.trim();
+      const nominal = parseInt(document.getElementById('input-kas-nominal').value, 10);
+      const tanggal = document.getElementById('input-kas-tanggal').value.trim() || 'Hari ini';
+
+      if (!keterangan || !nominal || nominal <= 0) {
+        return showToast('Lengkapi keterangan dan nominal transaksi', 'danger');
+      }
+
+      state.kas.unshift({ id: Date.now(), tanggal, keterangan, jenis, nominal });
+      saveState();
+      document.getElementById('input-kas-ket').value = '';
+      document.getElementById('input-kas-nominal').value = '';
+      closeModal('modal-kas');
+      renderAll();
+      showToast('Transaksi kas berhasil dicatat');
+    }
+
+    function deleteKas(id) {
+      state.kas = state.kas.filter(k => k.id !== id);
+      saveState();
+      renderAll();
+      showToast('Transaksi kas dihapus');
+    }
+
+    function renderAll() {
+      applySettingsUI();
+      renderBeranda();
+      renderJadwalPage();
+      renderSiswa();
+      renderTugas();
+      renderKas();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      navigateTo('beranda');
+    });
+  </script>
+</body>
+</html>

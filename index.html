@@ -1,397 +1,869 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
+<html lang="id"><head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portal Kelas Digital — IX A</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+
+  <title>Portal Kelas Digital — Multi-Halaman</title>
+
+  <script src="https://cdn.tailwindcss.com/"></script>
+
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
   <style>
+
     @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
+
+
     body {
+
       font-family: 'Plus Jakarta Sans', sans-serif;
+
       background-color: #f8fafc;
+
       background-image: radial-gradient(#cbd5e1 0.85px, transparent 0.85px);
+
       background-size: 20px 20px;
+
     }
+
+
 
     @keyframes fadeSlideUp {
+
       from {
+
         opacity: 0;
+
         transform: translateY(10px);
+
       }
+
       to {
+
         opacity: 1;
+
         transform: translateY(0);
+
       }
+
     }
+
+
 
     .page-enter {
+
       animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
     }
+
+
 
     .hero-pattern {
+
       background-image: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+
                         linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+
       background-size: 24px 24px;
+
     }
+
+
 
     ::-webkit-scrollbar {
+
       width: 6px;
+
       height: 6px;
+
     }
+
     ::-webkit-scrollbar-track {
+
       background: #f1f5f9;
+
     }
+
     ::-webkit-scrollbar-thumb {
+
       background: #cbd5e1;
+
       border-radius: 9999px;
+
     }
+
     ::-webkit-scrollbar-thumb:hover {
+
       background: #94a3b8;
+
     }
+
   </style>
-</head>
+
+<style>\*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/\* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com/ \*/\*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]\:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.left-3\\.5{left:0.875rem}.top-1\\/2{top:50%}.z-40{z-index:40}.z-\\[60\\]{z-index:60}.z-50{z-index:50}.col-span-full{grid-column:1 / -1}.mx-auto{margin-left:auto;margin-right:auto}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mt-1{margin-top:0.25rem}.mb-1{margin-bottom:0.25rem}.mr-1{margin-right:0.25rem}.mt-4{margin-top:1rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-4{width:1rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-\\[240px\\]{min-width:240px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-2\\.5{gap:0.625rem}.gap-5{gap:1.25rem}.space-y-2 > :not([hidden]) \~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem \* calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem \* var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) \~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem \* calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem \* var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) \~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem \* calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem \* var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) \~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem \* calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem \* var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) \~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem \* calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem \* var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) \~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem \* calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem \* var(--tw-space-y-reverse))}.space-y-2\\.5 > :not([hidden]) \~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem \* calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem \* var(--tw-space-y-reverse))}.divide-y > :not([hidden]) \~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px \* calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px \* var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) \~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200\\/70{border-color:rgb(199 210 254 / 0.7)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\\/80{border-color:rgb(226 232 240 / 0.8)}.border-white\\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\\/25{border-color:rgb(255 255 255 / 0.25)}.border-indigo-200\\/90{border-color:rgb(199 210 254 / 0.9)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-amber-200\\/80{border-color:rgb(253 230 138 / 0.8)}.border-slate-200\\/60{border-color:rgb(226 232 240 / 0.6)}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-purple-50{--tw-bg-opacity:1;background-color:rgb(250 245 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\\/90{background-color:rgb(255 255 255 / 0.9)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50\\/30{background-color:rgb(238 242 255 / 0.3)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-50\\/90{background-color:rgb(248 250 252 / 0.9)}.bg-slate-900\\/50{background-color:rgb(15 23 42 / 0.5)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50\\/70{background-color:rgb(255 251 235 / 0.7)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-600{--tw-gradient-to:rgb(37 99 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2563eb var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-sky-600{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-3{padding:0.75rem}.p-8{padding:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-3\\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-2\\.5{padding-left:0.625rem;padding-right:0.625rem}.py-8{padding-top:2rem;padding-bottom:2rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-16{padding-bottom:4rem}.pt-2{padding-top:0.5rem}.pt-6{padding-top:1.5rem}.pl-10{padding-left:2.5rem}.pr-4{padding-right:1rem}.pt-3{padding-top:0.75rem}.pb-2\\.5{padding-bottom:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\\[10px\\]{font-size:10px}.text-\\[11px\\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-purple-600{--tw-text-opacity:1;color:rgb(147 51 234 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-500\\/20{--tw-shadow-color:rgb(99 102 241 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\\:border-indigo-200:hover{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.hover\\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\\:bg-slate-50\\/80:hover{background-color:rgb(248 250 252 / 0.8)}.hover\\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.hover\\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\\:text-rose-700:hover{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.hover\\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.focus\\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.focus\\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\\:inline-flex{display:inline-flex}.sm\\:w-64{width:16rem}.sm\\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\\:flex-row{flex-direction:row}.sm\\:items-center{align-items:center}.sm\\:p-5{padding:1.25rem}.sm\\:p-6{padding:1.5rem}.sm\\:p-8{padding:2rem}.sm\\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\\:text-base{font-size:1rem;line-height:1.5rem}.sm\\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\\:flex-row{flex-direction:row}.md\\:items-center{align-items:center}}@media (min-width: 1024px){.lg\\:col-span-2{grid-column:span 2 / span 2}.lg\\:flex{display:flex}.lg\\:hidden{display:none}.lg\\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\\:flex-row{flex-direction:row}.lg\\:items-center{align-items:center}}</style><style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.z-\[60\]{z-index:60}.col-span-full{grid-column:1 / -1}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-3{margin-bottom:0.75rem}.mr-1{margin-right:0.25rem}.mt-1{margin-top:0.25rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-4{width:1rem}.w-full{width:100%}.min-w-\[240px\]{min-width:240px}.max-w-2xl{max-width:42rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-slate-100 > :not([hidden]) ~ :not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249 / var(--tw-divide-opacity, 1))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-indigo-100{--tw-border-opacity:1;border-color:rgb(224 231 255 / var(--tw-border-opacity, 1))}.border-indigo-200\/70{border-color:rgb(199 210 254 / 0.7)}.border-indigo-200\/90{border-color:rgb(199 210 254 / 0.9)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/70{border-color:rgb(226 232 240 / 0.7)}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-amber-200\/80{border-color:rgb(253 230 138 / 0.8)}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50\/30{background-color:rgb(238 242 255 / 0.3)}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-50\/90{background-color:rgb(248 250 252 / 0.9)}.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-amber-50\/70{background-color:rgb(255 251 235 / 0.7)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.bg-sky-100{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-blue-600{--tw-gradient-to:rgb(37 99 235 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #2563eb var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-600{--tw-gradient-to:#2563eb var(--tw-gradient-to-position)}.to-sky-600{--tw-gradient-to:#0284c7 var(--tw-gradient-to-position)}.p-1{padding:0.25rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.p-3{padding:0.75rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.pb-16{padding-bottom:4rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-6{padding-top:1.5rem}.pb-2\.5{padding-bottom:0.625rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-indigo-100{--tw-text-opacity:1;color:rgb(224 231 255 / var(--tw-text-opacity, 1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-500\/20{--tw-shadow-color:rgb(99 102 241 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-50\/80:hover{background-color:rgb(248 250 252 / 0.8)}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.hover\:text-rose-700:hover{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:inline-flex{display:inline-flex}.sm\:max-w-sm{max-width:24rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}}</style></head>
+
 <body class="text-slate-800 min-h-screen flex flex-col">
 
+
+
   <!-- Toast / Notifikasi Non-Alert -->
+
   <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
+
+
   <!-- Navbar Utama -->
+
   <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 shadow-sm">
+
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+
       <!-- Brand / Identitas Kelas -->
+
       <button onclick="navigateTo('beranda')" class="flex items-center gap-3 text-left group focus:outline-none">
+
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+
           <i class="fa-solid fa-graduation-cap text-lg"></i>
+
         </div>
+
         <div>
+
           <div class="flex items-center gap-2">
-            <span id="nav-class-name" class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">IX A</span>
+
+            <span id="nav-class-name" class="font-extrabold text-base sm:text-lg text-slate-900 tracking-tight">XII IPA 1</span>
+
             <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-50 text-indigo-600 border border-indigo-100">
+
               PORTAL AKTIF
+
             </span>
+
           </div>
+
           <p id="nav-academic-year" class="text-xs text-slate-500 font-medium">Tahun Ajaran 2026/2027</p>
+
         </div>
+
       </button>
 
+
+
       <!-- Navigasi Desktop (Multi-Halaman) -->
+
       <div class="hidden lg:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/70">
+
         <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+
           <i class="fa-solid fa-house"></i> Beranda
+
         </button>
-        <button data-nav="jadwal" onclick="navigateTo('jadwal')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+
+        <button data-nav="jadwal" onclick="navigateTo('jadwal')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600">
+
           <i class="fa-regular fa-calendar-days"></i> Jadwal &amp; Piket
+
         </button>
-        <button data-nav="siswa" onclick="navigateTo('siswa')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+
+        <button data-nav="siswa" onclick="navigateTo('siswa')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600">
+
           <i class="fa-solid fa-users"></i> Data Siswa
+
         </button>
-        <button data-nav="tugas" onclick="navigateTo('tugas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+
+        <button data-nav="tugas" onclick="navigateTo('tugas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600">
+
           <i class="fa-solid fa-bullhorn"></i> Tugas &amp; Info
+
         </button>
-        <button data-nav="kas" onclick="navigateTo('kas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+
+        <button data-nav="kas" onclick="navigateTo('kas')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600">
+
           <i class="fa-solid fa-wallet"></i> Kas Kelas
+
         </button>
-        <button data-nav="pengaturan" onclick="navigateTo('pengaturan')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600 hover:text-slate-900">
+
+        <button data-nav="pengaturan" onclick="navigateTo('pengaturan')" class="nav-link px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 text-slate-600">
+
           <i class="fa-solid fa-gear"></i> Pengaturan
+
         </button>
+
       </div>
+
+
 
       <!-- Aksi Cepat Kanan -->
+
       <div class="flex items-center gap-2">
+
         <button onclick="openModal('modal-pengumuman')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-indigo-50 text-indigo-700 hover:bg-indigo-100 text-xs font-bold border border-indigo-200/70 transition">
+
           <i class="fa-solid fa-plus"></i> Info Baru
+
         </button>
+
         <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center hover:bg-slate-200 transition" aria-label="Menu">
+
           <i class="fa-solid fa-bars"></i>
+
         </button>
+
       </div>
+
     </div>
+
+
 
     <!-- Navigasi Mobile -->
+
     <div id="mobile-menu" class="lg:hidden border-t border-slate-200/70 bg-white px-4 py-3 hidden">
+
       <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+
         <button data-nav="beranda" onclick="navigateTo('beranda')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 bg-indigo-600 text-white shadow-sm">
+
           <i class="fa-solid fa-house w-4"></i> Beranda
+
         </button>
+
         <button data-nav="jadwal" onclick="navigateTo('jadwal')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+
           <i class="fa-regular fa-calendar-days w-4"></i> Jadwal &amp; Piket
+
         </button>
+
         <button data-nav="siswa" onclick="navigateTo('siswa')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+
           <i class="fa-solid fa-users w-4"></i> Data Siswa
+
         </button>
+
         <button data-nav="tugas" onclick="navigateTo('tugas')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+
           <i class="fa-solid fa-bullhorn w-4"></i> Tugas &amp; Info
+
         </button>
+
         <button data-nav="kas" onclick="navigateTo('kas')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+
           <i class="fa-solid fa-wallet w-4"></i> Kas Kelas
+
         </button>
+
         <button data-nav="pengaturan" onclick="navigateTo('pengaturan')" class="nav-link px-3 py-2.5 rounded-xl text-xs font-bold transition flex items-center gap-2 text-slate-600">
+
           <i class="fa-solid fa-gear w-4"></i> Pengaturan
+
         </button>
+
       </div>
+
     </div>
+
   </nav>
 
+
+
   <!-- Konten Utama -->
+
   <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 pt-6 pb-16">
 
     <!-- ==================== HALAMAN 1: BERANDA ==================== -->
     <section id="page-beranda" class="page-section space-y-6 page-enter">
-      <!-- Hero Banner -->
       <div class="rounded-2xl bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-600 text-white p-6 sm:p-8 shadow-xl hero-pattern relative overflow-hidden">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-2 max-w-2xl">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-xs font-semibold backdrop-blur-sm">
               <i class="fa-regular fa-clock text-amber-300"></i>
-              <span id="live-date-label">Senin, 30 November 2026</span>
+              <span id="live-date-label">Selasa, 1 Desember 2026</span>
             </div>
-            <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Selamat Datang di Portal Kelas IX A</h1>
-            <p id="hero-subtitle" class="text-indigo-100 text-sm sm:text-base leading-relaxed">
-              Pusat informasi jadwal pelajaran, daftar piket, data anggota kelas, tugas harian, serta transparansi kas kelas secara real-time.
-            </p>
+            <h1 id="hero-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">Selamat Datang di Portal Kelas XII IPA 1</h1>
+            <p id="hero-subtitle" class="text-indigo-100 text-sm sm:text-base leading-relaxed">Pusat informasi jadwal pelajaran, daftar piket, data anggota kelas, tugas harian, serta transparansi kas kelas.</p>
           </div>
           <div class="bg-white/15 border border-white/20 backdrop-blur-md rounded-2xl p-4 sm:p-5 shrink-0 space-y-2 min-w-[240px]">
             <p class="text-[11px] uppercase tracking-wider font-bold text-indigo-200">Wali Kelas</p>
-            <p id="hero-homeroom" class="text-base sm:text-lg font-bold">Ika Lauziyah S.Pd.I</p>
-            <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-indigo-100">
-              <span>Ruang Kelas</span>
-              <span id="hero-room" class="font-bold text-white">Gedung B - Lt. 2</span>
-            </div>
+            <p id="hero-homeroom" class="text-base sm:text-lg font-bold">Dra. Siti Rahmawati, M.Pd.</p>
+            <div class="pt-2 border-t border-white/20 flex items-center justify-between text-xs text-indigo-100"><span>Ruang Kelas</span><span id="hero-room" class="font-bold text-white">Gedung B - Lt. 2</span></div>
           </div>
         </div>
       </div>
 
-      <!-- Kartu Statistik Ringkas -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div onclick="navigateTo('siswa')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Siswa</span>
-            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-              <i class="fa-solid fa-users"></i>
-            </div>
-          </div>
-          <p id="stat-total-siswa" class="text-2xl font-extrabold text-slate-900">32 Siswa</p>
-          <p class="text-xs text-slate-500 mt-1">15 Putra • 17 Putri</p>
-        </div>
-
-        <div onclick="navigateTo('tugas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tugas Aktif</span>
-            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <i class="fa-solid fa-list-check"></i>
-            </div>
-          </div>
-          <p id="stat-total-tugas" class="text-2xl font-extrabold text-slate-900">0 Tugas</p>
-          <p class="text-xs text-slate-500 mt-1">Klik untuk cek tenggat</p>
-        </div>
-
-        <div onclick="navigateTo('kas')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saldo Kas</span>
-            <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
-              <i class="fa-solid fa-wallet"></i>
-            </div>
-          </div>
-          <p id="stat-saldo-kas" class="text-2xl font-extrabold text-emerald-600">Rp 0</p>
-          <p class="text-xs text-slate-500 mt-1">Transparansi bendahara</p>
-        </div>
-
-        <div onclick="navigateTo('jadwal')" class="cursor-pointer bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md hover:border-indigo-200 transition">
-          <div class="flex items-center justify-between mb-3">
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Piket Hari Ini</span>
-            <div class="w-9 h-9 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
-              <i class="fa-solid fa-broom"></i>
-            </div>
-          </div>
-          <p id="stat-piket-hari" class="text-lg font-extrabold text-slate-900 truncate">Regu Senin</p>
-          <p id="stat-piket-anggota" class="text-xs text-slate-500 mt-1 truncate">5 petugas piket</p>
+        <button type="button" onclick="navigateTo('siswa')" class="text-left bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Siswa</span><p id="stat-total-siswa" class="text-2xl font-bold text-slate-900 mt-1">6 Siswa</p><p id="stat-gender-siswa" class="text-[11px] text-slate-500 mt-1">3 Laki-laki · 3 Perempuan</p>
+        </button>
+        <button type="button" onclick="navigateTo('tugas')" class="text-left bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Tugas Aktif</span><p id="stat-tugas-aktif" class="text-2xl font-bold text-slate-900 mt-1">3 Tugas</p>
+        </button>
+        <button type="button" onclick="navigateTo('kas')" class="text-left bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm hover:shadow-md transition">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Saldo Kas</span><p id="stat-saldo-kas" class="text-2xl font-bold text-slate-900 mt-1">Rp 395.000</p>
+        </button>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Petugas Piket</span><p id="stat-piket-hari" class="text-2xl font-bold text-slate-900 mt-1">Selasa</p><p id="stat-piket-count" class="text-[11px] text-slate-500 mt-1">3 petugas piket</p>
         </div>
       </div>
 
-      <!-- Grid Ringkasan Beranda -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Jadwal Hari Ini -->
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
-                <i class="fa-regular fa-calendar-check"></i>
-              </div>
-              <div>
-                <h2 class="font-bold text-slate-900 text-base">Jadwal Pelajaran Hari Ini</h2>
-                <p id="beranda-jadwal-hari" class="text-xs text-slate-500">Senin</p>
-              </div>
-            </div>
-            <button onclick="navigateTo('jadwal')" class="text-xs font-bold text-indigo-600 hover:underline">Lihat Semua &rarr;</button>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+          <div class="flex items-center justify-between gap-3 mb-3"><h2 class="font-extrabold text-slate-900">Jadwal Pelajaran</h2><select id="beranda-day-select" onchange="renderBerandaSchedule()" class="text-xs rounded-lg border border-slate-200 px-2 py-1.5"><option>Senin</option><option>Selasa</option><option>Rabu</option><option>Kamis</option><option>Jumat</option></select></div>
+          <div id="beranda-schedule-list" class="divide-y divide-slate-100">
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">Upacara &amp; Pembinaan Wali Kelas</p>
+            <p class="text-xs text-slate-500">Dra. Siti Rahmawati</p>
           </div>
-          <div id="beranda-jadwal-list" class="divide-y divide-slate-100"></div>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">07:00 - 07:45</span>
         </div>
-
-        <!-- Pengumuman & Piket -->
-        <div class="space-y-6">
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
-            <div class="flex items-center justify-between">
-              <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                <i class="fa-solid fa-bullhorn text-indigo-600"></i> Info &amp; Tugas Terbaru
-              </h2>
-              <button onclick="navigateTo('tugas')" class="text-xs font-bold text-indigo-600 hover:underline">Semua</button>
-            </div>
-            <div id="beranda-info-list" class="space-y-3"></div>
+      
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">Matematika Peminatan</p>
+            <p class="text-xs text-slate-500">Hendra Wijaya, S.Pd.</p>
           </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h2 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                <i class="fa-solid fa-sparkles text-amber-500"></i> Petugas Piket Hari Ini
-              </h2>
-            </div>
-            <div id="beranda-piket-list" class="flex flex-wrap gap-2"></div>
-          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">07:45 - 09:15</span>
         </div>
+      
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">Fisika</p>
+            <p class="text-xs text-slate-500">Drs. Bambang Sutrisno</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">09:30 - 11:00</span>
+        </div>
+      </div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5"><div class="flex items-center justify-between mb-3"><h2 class="font-extrabold text-slate-900">Tugas Terbaru</h2><button onclick="navigateTo('tugas')" class="text-xs font-bold text-indigo-600">Lihat semua</button></div><div id="beranda-tasks-list" class="space-y-2">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700">Tugas</span>
+              <span class="text-[11px] font-semibold text-slate-400">2026-12-02</span>
+            </div>
+            <p class="text-xs font-bold text-slate-800">Latihan Soal Integral Tentu</p>
+            <p class="text-[11px] text-slate-500 line-clamp-2">Kerjakan LKS halaman 42 nomor 1–10 di buku tugas.</p>
+          </div>
+        
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700">Ulangan</span>
+              <span class="text-[11px] font-semibold text-slate-400">2026-12-04</span>
+            </div>
+            <p class="text-xs font-bold text-slate-800">Kuis Harian Hukum Faraday</p>
+            <p class="text-[11px] text-slate-500 line-clamp-2">Pelajari bab induksi elektromagnetik dan rumus fluks magnet.</p>
+          </div>
+        
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700">Pengumuman</span>
+              <span class="text-[11px] font-semibold text-slate-400">2026-12-10</span>
+            </div>
+            <p class="text-xs font-bold text-slate-800">Classmeeting Akhir Semester</p>
+            <p class="text-[11px] text-slate-500 line-clamp-2">Persiapkan perwakilan tim futsal, basket, dan lomba poster digital.</p>
+          </div>
+        </div></div>
       </div>
     </section>
 
     <!-- ==================== HALAMAN 2: JADWAL & PIKET ==================== -->
     <section id="page-jadwal" class="page-section space-y-6 page-enter hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 class="text-2xl font-extrabold text-slate-900">Jadwal Pelajaran &amp; Regu Piket</h1>
-          <p class="text-sm text-slate-500">Pilih hari untuk melihat mata pelajaran dan petugas piket kebersihan kelas.</p>
-        </div>
-        <div id="day-selector" class="flex flex-wrap gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200/80 shadow-sm"></div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/90">
-            <h2 id="jadwal-selected-title" class="font-bold text-slate-900">Jadwal Hari Senin</h2>
-            <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-100">Kurikulum Merdeka</span>
-          </div>
-          <div id="jadwal-detail-list" class="divide-y divide-slate-100"></div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4 h-fit">
-          <div class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
-              <i class="fa-solid fa-broom"></i>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm"><div><h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Jadwal Pelajaran &amp; Piket</h1><p class="text-xs sm:text-sm text-slate-500">Informasi jadwal pelajaran dan pembagian petugas piket kelas.</p></div><button onclick="openModal('modal-jadwal')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"><i class="fa-solid fa-plus"></i> Tambah Jadwal</button></div>
+      <div><h2 class="font-extrabold text-slate-800 mb-3">Jadwal Mingguan</h2><div id="jadwal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="font-extrabold text-base text-indigo-700">Senin</h3>
+              <span class="text-[11px] font-bold text-slate-400">3 Mapel</span>
             </div>
-            <div>
-              <h2 id="piket-selected-title" class="font-bold text-slate-900">Regu Piket Senin</h2>
-              <p class="text-xs text-slate-500">Hadir 15 menit sebelum bel masuk</p>
+            <div class="space-y-2.5">
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Upacara &amp; Pembinaan Wali Kelas</p>
+                    <p class="text-[11px] text-slate-500">07:00 - 07:45 · Dra. Siti Rahmawati</p>
+                  </div>
+                  <button onclick="deleteJadwal(1)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Matematika Peminatan</p>
+                    <p class="text-[11px] text-slate-500">07:45 - 09:15 · Hendra Wijaya, S.Pd.</p>
+                  </div>
+                  <button onclick="deleteJadwal(2)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Fisika</p>
+                    <p class="text-[11px] text-slate-500">09:30 - 11:00 · Drs. Bambang Sutrisno</p>
+                  </div>
+                  <button onclick="deleteJadwal(3)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
             </div>
           </div>
-          <ul id="piket-detail-list" class="space-y-2"></ul>
-          <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-800 space-y-1">
-            <p class="font-bold"><i class="fa-solid fa-circle-info mr-1"></i> Tugas Utama Piket:</p>
-            <p>Menyapu lantai, menghapus papan tulis, merapikan meja guru, dan memastikan tempat sampah kosong sebelum pulang.</p>
+        
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="font-extrabold text-base text-indigo-700">Selasa</h3>
+              <span class="text-[11px] font-bold text-slate-400">2 Mapel</span>
+            </div>
+            <div class="space-y-2.5">
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Kimia</p>
+                    <p class="text-[11px] text-slate-500">07:00 - 08:30 · Rina Marlina, M.Si.</p>
+                  </div>
+                  <button onclick="deleteJadwal(4)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Bahasa Inggris</p>
+                    <p class="text-[11px] text-slate-500">08:30 - 10:00 · Dian Puspita, S.Pd.</p>
+                  </div>
+                  <button onclick="deleteJadwal(5)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+            </div>
           </div>
+        
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="font-extrabold text-base text-indigo-700">Rabu</h3>
+              <span class="text-[11px] font-bold text-slate-400">2 Mapel</span>
+            </div>
+            <div class="space-y-2.5">
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Biologi</p>
+                    <p class="text-[11px] text-slate-500">07:00 - 08:30 · Dra. Siti Rahmawati</p>
+                  </div>
+                  <button onclick="deleteJadwal(6)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Bahasa Indonesia</p>
+                    <p class="text-[11px] text-slate-500">08:30 - 10:00 · Agus Salim, M.Pd.</p>
+                  </div>
+                  <button onclick="deleteJadwal(7)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="font-extrabold text-base text-indigo-700">Kamis</h3>
+              <span class="text-[11px] font-bold text-slate-400">2 Mapel</span>
+            </div>
+            <div class="space-y-2.5">
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Matematika Wajib</p>
+                    <p class="text-[11px] text-slate-500">07:00 - 08:30 · Hendra Wijaya, S.Pd.</p>
+                  </div>
+                  <button onclick="deleteJadwal(8)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Sejarah Indonesia</p>
+                    <p class="text-[11px] text-slate-500">08:30 - 10:00 · Sri Wahyuni, S.Pd.</p>
+                  </div>
+                  <button onclick="deleteJadwal(9)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+            </div>
+          </div>
+        
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="font-extrabold text-base text-indigo-700">Jumat</h3>
+              <span class="text-[11px] font-bold text-slate-400">2 Mapel</span>
+            </div>
+            <div class="space-y-2.5">
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">Pendidikan Agama &amp; Budi Pekerti</p>
+                    <p class="text-[11px] text-slate-500">07:00 - 08:30 · Ust. Mahmudin, S.Ag.</p>
+                  </div>
+                  <button onclick="deleteJadwal(10)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">PJOK / Olahraga</p>
+                    <p class="text-[11px] text-slate-500">08:45 - 10:15 · Riko Santoso, S.Or.</p>
+                  </div>
+                  <button onclick="deleteJadwal(11)" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              
+            </div>
+          </div>
+        </div></div>
+      <div><h2 class="font-extrabold text-slate-800 mb-3">Jadwal Piket Kelas</h2><div id="piket-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Senin</p>
+          <ul class="space-y-1 text-xs text-slate-700 font-medium">
+            <li>• Ahmad Fauzan</li><li>• Nabila Putri</li><li>• Bagas Saputra</li>
+          </ul>
         </div>
-      </div>
+      
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Selasa</p>
+          <ul class="space-y-1 text-xs text-slate-700 font-medium">
+            <li>• Dhiya Amira</li><li>• Rizky Ramadhan</li><li>• Salsabila K.</li>
+          </ul>
+        </div>
+      
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Rabu</p>
+          <ul class="space-y-1 text-xs text-slate-700 font-medium">
+            <li>• Ahmad Fauzan</li><li>• Dhiya Amira</li><li>• Bagas Saputra</li>
+          </ul>
+        </div>
+      
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Kamis</p>
+          <ul class="space-y-1 text-xs text-slate-700 font-medium">
+            <li>• Nabila Putri</li><li>• Rizky Ramadhan</li><li>• Salsabila K.</li>
+          </ul>
+        </div>
+      
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">Jumat</p>
+          <ul class="space-y-1 text-xs text-slate-700 font-medium">
+            <li>• Seluruh Pengurus &amp; Anggota Piket Bergilir</li>
+          </ul>
+        </div>
+      </div></div>
     </section>
 
     <!-- ==================== HALAMAN 3: DATA SISWA ==================== -->
     <section id="page-siswa" class="page-section space-y-6 page-enter hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h1 class="text-2xl font-extrabold text-slate-900">Daftar Anggota &amp; Struktur Kelas</h1>
-          <p class="text-sm text-slate-500">Data pengurus inti dan seluruh siswa kelas IX A.</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <div class="relative w-full sm:w-64">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input id="search-siswa" oninput="renderSiswa()" type="text" placeholder="Cari nama / jabatan..." class="w-full pl-10 pr-4 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          </div>
-          <button onclick="openModal('modal-siswa')" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold shadow-sm transition">
-            <i class="fa-solid fa-user-plus"></i> Tambah
-          </button>
-        </div>
-      </div>
-
-      <!-- Pengurus Inti -->
-      <div id="pengurus-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
-
-      <!-- Tabel Siswa -->
-      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-slate-50/90 border-b border-slate-200/70 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
-                <th class="py-3.5 px-5">No</th>
-                <th class="py-3.5 px-5">Nama Lengkap</th>
-                <th class="py-3.5 px-5">L/P</th>
-                <th class="py-3.5 px-5">Jabatan</th>
-                <th class="py-3.5 px-5 text-right">Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="siswa-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
-          </table>
-        </div>
-      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm"><div><h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Data Anggota Kelas</h1><p class="text-xs sm:text-sm text-slate-500">Daftar siswa dan informasi kepengurusan kelas.</p></div><button onclick="openModal('modal-siswa')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold"><i class="fa-solid fa-plus"></i> Tambah Siswa</button></div>
+      <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden"><div class="p-4 border-b border-slate-100"><input id="search-siswa" oninput="renderSiswa()" type="search" placeholder="Cari nama, NIS, atau jabatan..." class="w-full sm:max-w-sm px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></div><div class="overflow-x-auto"><table class="w-full text-left border-collapse"><thead><tr class="bg-slate-50 text-[11px] font-extrabold uppercase tracking-wider text-slate-500"><th class="py-3 px-4">No.</th><th class="py-3 px-4">Nama</th><th class="py-3 px-4">NIS</th><th class="py-3 px-4">JK</th><th class="py-3 px-4">Jabatan</th><th class="py-3 px-4">WhatsApp</th><th class="py-3 px-4 text-center">Aksi</th></tr></thead><tbody id="siswa-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-bold text-slate-500">1</td>
+          <td class="py-3 px-4 font-bold text-slate-900">Ahmad Fauzan Pratama</td>
+          <td class="py-3 px-4 text-slate-600">24251001</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-100 text-sky-700">L</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">Ketua Kelas</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">0812-3456-7801</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteSiswa(1)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-bold text-slate-500">2</td>
+          <td class="py-3 px-4 font-bold text-slate-900">Dhiya Amira Fillah</td>
+          <td class="py-3 px-4 text-slate-600">24251002</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700">P</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">Wakil Ketua</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">0812-3456-7802</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteSiswa(2)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-bold text-slate-500">3</td>
+          <td class="py-3 px-4 font-bold text-slate-900">Nabila Putri Zahra</td>
+          <td class="py-3 px-4 text-slate-600">24251003</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700">P</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">Sekretaris 1</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">0812-3456-7803</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteSiswa(3)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-bold text-slate-500">4</td>
+          <td class="py-3 px-4 font-bold text-slate-900">Rizky Ramadhan</td>
+          <td class="py-3 px-4 text-slate-600">24251004</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-100 text-sky-700">L</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">Bendahara 1</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">0812-3456-7804</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteSiswa(4)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-bold text-slate-500">5</td>
+          <td class="py-3 px-4 font-bold text-slate-900">Salsabila Khairunnisa</td>
+          <td class="py-3 px-4 text-slate-600">24251005</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-rose-100 text-rose-700">P</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">Seksi Kebersihan</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">0812-3456-7805</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteSiswa(5)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 font-bold text-slate-500">6</td>
+          <td class="py-3 px-4 font-bold text-slate-900">Bagas Saputra</td>
+          <td class="py-3 px-4 text-slate-600">24251006</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-sky-100 text-sky-700">L</span>
+          </td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">Anggota</span>
+          </td>
+          <td class="py-3 px-4 text-slate-600">0812-3456-7806</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteSiswa(6)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody></table></div></div>
     </section>
 
-    <!-- ==================== HALAMAN 4: TUGAS & INFO ==================== -->
+    <!-- ==================== HALAMAN 4: TUGAS & PENGUMUMAN ==================== -->
     <section id="page-tugas" class="page-section space-y-6 page-enter hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-900">Tugas &amp; Papan Pengumuman</h1>
-          <p class="text-sm text-slate-500">Catat pekerjaan rumah, proyek kelompok, dan informasi penting kelas.</p>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Papan Tugas &amp; Pengumuman</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Pantau tenggat waktu tugas mata pelajaran dan pengumuman penting sekolah.</p>
         </div>
-        <button onclick="openModal('modal-pengumuman')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold shadow-sm transition w-fit">
-          <i class="fa-solid fa-plus"></i> Tambah Tugas / Info
+        <button onclick="openModal('modal-pengumuman')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+          <i class="fa-solid fa-plus"></i> Buat Tugas / Info
         </button>
       </div>
 
-      <div id="tugas-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="tugas-list-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-700">Tugas</span>
+              <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>2026-12-02</span>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900 ">Latihan Soal Integral Tentu</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Kerjakan LKS halaman 42 nomor 1–10 di buku tugas.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <button onclick="toggleTugas(1)" class="text-xs font-bold text-indigo-600 hover:underline">
+              <i class="fa-solid fa-circle mr-1"></i> Tandai Selesai
+            </button>
+            <button onclick="deleteTugas(1)" class="text-xs text-rose-500 hover:text-rose-700 font-bold">Hapus</button>
+          </div>
+        </div>
+      
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">Ulangan</span>
+              <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>2026-12-04</span>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900 ">Kuis Harian Hukum Faraday</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Pelajari bab induksi elektromagnetik dan rumus fluks magnet.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <button onclick="toggleTugas(2)" class="text-xs font-bold text-indigo-600 hover:underline">
+              <i class="fa-solid fa-circle mr-1"></i> Tandai Selesai
+            </button>
+            <button onclick="deleteTugas(2)" class="text-xs text-rose-500 hover:text-rose-700 font-bold">Hapus</button>
+          </div>
+        </div>
+      
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800">Pengumuman</span>
+              <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>2026-12-10</span>
+            </div>
+            <h3 class="font-extrabold text-base text-slate-900 ">Classmeeting Akhir Semester</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Persiapkan perwakilan tim futsal, basket, dan lomba poster digital.</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <button onclick="toggleTugas(3)" class="text-xs font-bold text-indigo-600 hover:underline">
+              <i class="fa-solid fa-circle mr-1"></i> Tandai Selesai
+            </button>
+            <button onclick="deleteTugas(3)" class="text-xs text-rose-500 hover:text-rose-700 font-bold">Hapus</button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ==================== HALAMAN 5: KAS KELAS ==================== -->
     <section id="page-kas" class="page-section space-y-6 page-enter hidden">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm">
         <div>
-          <h1 class="text-2xl font-extrabold text-slate-900">Laporan Kas Kelas</h1>
-          <p class="text-sm text-slate-500">Catatan pemasukan iuran mingguan dan pengeluaran kebutuhan kelas.</p>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Laporan Transparansi Kas Kelas</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Pencatatan pemasukan iuran rutin dan pengeluaran kebutuhan kelas.</p>
         </div>
-        <button onclick="openModal('modal-kas')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 text-xs font-bold shadow-sm transition w-fit">
+        <button onclick="openModal('modal-kas')" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
           <i class="fa-solid fa-plus"></i> Catat Transaksi
         </button>
       </div>
 
-      <!-- Ringkasan Saldo -->
+      <!-- Ringkasan Keuangan -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Pemasukan</p>
-          <p id="kas-total-masuk" class="text-2xl font-extrabold text-emerald-600 mt-1">Rp 0</p>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold text-slate-400 uppercase">Total Pemasukan</p>
+          <p id="kas-total-masuk" class="text-2xl font-extrabold text-emerald-600 mt-1">Rp 500.000</p>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Pengeluaran</p>
-          <p id="kas-total-keluar" class="text-2xl font-extrabold text-rose-600 mt-1">Rp 0</p>
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm">
+          <p class="text-xs font-bold text-slate-400 uppercase">Total Pengeluaran</p>
+          <p id="kas-total-keluar" class="text-2xl font-extrabold text-rose-600 mt-1">Rp 105.000</p>
         </div>
-        <div class="bg-white rounded-2xl p-5 border border-indigo-200/90 shadow-sm bg-indigo-50/30">
-          <p class="text-xs font-bold uppercase tracking-wider text-indigo-600">Saldo Akhir</p>
-          <p id="kas-saldo-akhir" class="text-2xl font-extrabold text-slate-900 mt-1">Rp 0</p>
+        <div class="bg-white p-5 rounded-2xl border border-indigo-200/90 bg-indigo-50/30 shadow-sm">
+          <p class="text-xs font-bold text-indigo-600 uppercase">Saldo Akhir Kas</p>
+          <p id="kas-saldo-akhir" class="text-2xl font-extrabold text-slate-900 mt-1">Rp 395.000</p>
         </div>
       </div>
 
-      <!-- Riwayat Transaksi -->
+      <!-- Tabel Riwayat Transaksi -->
       <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100">
-          <h2 class="font-bold text-slate-900">Riwayat Transaksi Kas</h2>
-        </div>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-slate-50/90 border-b border-slate-200/70 text-[11px] uppercase tracking-wider text-slate-500 font-bold">
-                <th class="py-3.5 px-5">Tanggal</th>
-                <th class="py-3.5 px-5">Keterangan</th>
-                <th class="py-3.5 px-5">Jenis</th>
-                <th class="py-3.5 px-5 text-right">Nominal</th>
-                <th class="py-3.5 px-5 text-right">Aksi</th>
+              <tr class="bg-slate-50/90 border-b border-slate-200/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4">Tanggal</th>
+                <th class="py-3.5 px-4">Keterangan</th>
+                <th class="py-3.5 px-4">Jenis</th>
+                <th class="py-3.5 px-4">Nominal</th>
+                <th class="py-3.5 px-4 text-center">Aksi</th>
               </tr>
             </thead>
-            <tbody id="kas-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+            <tbody id="kas-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm">
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 text-slate-600 font-medium">2026-11-02</td>
+          <td class="py-3 px-4 font-bold text-slate-800">Saldo Awal Kas Semester Ganjil</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">
+              Pemasukan
+            </span>
+          </td>
+          <td class="py-3 px-4 font-extrabold text-emerald-600">
+            + Rp 350.000
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteKas(1)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 text-slate-600 font-medium">2026-11-10</td>
+          <td class="py-3 px-4 font-bold text-slate-800">Iuran Kas Mingguan (30 Siswa)</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">
+              Pemasukan
+            </span>
+          </td>
+          <td class="py-3 px-4 font-extrabold text-emerald-600">
+            + Rp 150.000
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteKas(2)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 text-slate-600 font-medium">2026-11-15</td>
+          <td class="py-3 px-4 font-bold text-slate-800">Pembelian Spidol Boardmarker &amp; Penghapus</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">
+              Pengeluaran
+            </span>
+          </td>
+          <td class="py-3 px-4 font-extrabold text-rose-600">
+            - Rp 45.000
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteKas(3)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      
+        <tr class="hover:bg-slate-50/80 transition">
+          <td class="py-3 px-4 text-slate-600 font-medium">2026-11-22</td>
+          <td class="py-3 px-4 font-bold text-slate-800">Fotokopi Modul Latihan Ujian</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700">
+              Pengeluaran
+            </span>
+          </td>
+          <td class="py-3 px-4 font-extrabold text-rose-600">
+            - Rp 60.000
+          </td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteKas(4)" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
           </table>
         </div>
       </div>
@@ -399,294 +871,294 @@
 
     <!-- ==================== HALAMAN 6: PENGATURAN ==================== -->
     <section id="page-pengaturan" class="page-section space-y-6 page-enter hidden">
-      <div>
-        <h1 class="text-2xl font-extrabold text-slate-900">Pengaturan Identitas Portal</h1>
-        <p class="text-sm text-slate-500">Sesuaikan nama kelas, tahun ajaran, wali kelas, dan ruang kelas.</p>
-      </div>
+      <div class="bg-white p-5 sm:p-6 rounded-2xl border border-slate-200/80 shadow-sm max-w-2xl mx-auto space-y-5">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">Pengaturan Identitas Kelas</h1>
+          <p class="text-xs sm:text-sm text-slate-500">Ubah informasi profil kelas yang tampil di seluruh halaman portal.</p>
+        </div>
 
-      <div class="max-w-2xl bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <form onsubmit="saveSettings(event)" class="space-y-4">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Kelas</label>
-            <input id="set-class-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input id="set-class-name" type="text" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Tahun Ajaran</label>
-            <input id="set-academic-year" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input id="set-academic-year" type="text" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Nama Wali Kelas</label>
-            <input id="set-homeroom" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input id="set-homeroom" type="text" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Ruang Kelas</label>
-            <input id="set-room" type="text" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <input id="set-room" type="text" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500">
           </div>
-        </div>
-        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
-          <button onclick="resetPortalData()" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition">
-            <i class="fa-solid fa-rotate-left mr-1"></i> Reset ke Data Awal
-          </button>
-          <button onclick="saveSettings()" class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 text-xs font-bold shadow-sm transition">
-            <i class="fa-solid fa-floppy-disk mr-1"></i> Simpan Perubahan
-          </button>
-        </div>
+
+          <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+            <button type="button" onclick="resetDefaultData()" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold border border-rose-200 transition">
+              <i class="fa-solid fa-rotate-left mr-1"></i> Reset Data Default
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
       </div>
     </section>
 
   </main>
 
+  
+
   <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200/80 py-6 text-center text-xs text-slate-500">
-    <p class="font-semibold text-slate-700">Portal Kelas Digital <span id="footer-class-name">IX A</span></p>
-    <p class="mt-1">Dibuat untuk memudahkan koordinasi belajar, piket, dan informasi kelas.</p>
+  <footer class="bg-white border-t border-slate-200/80 py-4 px-4 text-center text-xs text-slate-500">
+    Portal Kelas Digital © <span id="footer-year">2026</span> · Tersimpan otomatis di browser (LocalStorage)
   </footer>
 
-  <!-- ==================== MODAL TAMBAH INFO / TUGAS ==================== -->
-  <div id="modal-pengumuman" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Modal Tambah Siswa -->
+  <div id="modal-siswa" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">Tambah Tugas / Info Baru</h3>
-        <button onclick="closeModal('modal-pengumuman')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <h3 class="text-lg font-extrabold text-slate-900">Tambah Data Siswa</h3>
+        <button onclick="closeModal('modal-siswa')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="space-y-3">
+      <form onsubmit="addSiswa(event)" class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
-          <select id="input-info-kategori" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="Tugas">Tugas Pelajaran</option>
-            <option value="Pengumuman">Pengumuman Kelas</option>
-            <option value="Ulangan">Ulangan / Kuis</option>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
+          <input id="in-siswa-nama" type="text" required="" placeholder="Contoh: Dhiya Amira Fillah" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">NIS</label>
+            <input id="in-siswa-nis" type="text" required="" placeholder="24251001" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Kelamin</label>
+            <select id="in-siswa-jk" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="P">Perempuan (P)</option>
+              <option value="L">Laki-laki (L)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Jabatan Kelas</label>
+          <input id="in-siswa-jabatan" type="text" value="Anggota" required="" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp</label>
+          <input id="in-siswa-hp" type="text" placeholder="0812xxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-siswa')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Simpan Siswa</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Jadwal -->
+  <div id="modal-jadwal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Tambah Jadwal Pelajaran</h3>
+        <button onclick="closeModal('modal-jadwal')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="addJadwal(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Hari</label>
+          <select id="in-jadwal-hari" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="Senin">Senin</option>
+            <option value="Selasa">Selasa</option>
+            <option value="Rabu">Rabu</option>
+            <option value="Kamis">Kamis</option>
+            <option value="Jumat">Jumat</option>
           </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran</label>
+          <input id="in-jadwal-mapel" type="text" required="" placeholder="Contoh: Matematika Peminatan" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jam</label>
+            <input id="in-jadwal-jam" type="text" required="" placeholder="07:00 - 08:30" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Guru Pengampu</label>
+            <input id="in-jadwal-guru" type="text" required="" placeholder="Pak Budi, S.Pd." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-jadwal')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Simpan Jadwal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Tambah Tugas / Pengumuman -->
+  <div id="modal-pengumuman" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-slate-900">Tambah Tugas / Pengumuman</h3>
+        <button onclick="closeModal('modal-pengumuman')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form onsubmit="addTugas(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Kategori</label>
+            <select id="in-tugas-kategori" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <option value="Tugas">Tugas Mapel</option>
+              <option value="Pengumuman">Pengumuman</option>
+              <option value="Ulangan">Ulangan / Kuis</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tenggat / Tanggal</label>
+            <input id="in-tugas-deadline" type="date" required="" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Judul / Mata Pelajaran</label>
-          <input id="input-info-judul" type="text" placeholder="Contoh: PR Matematika Bab 3" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tenggat / Tanggal</label>
-          <input id="input-info-tenggat" type="text" placeholder="Contoh: Kamis, 3 Desember 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <input id="in-tugas-judul" type="text" required="" placeholder="Contoh: Laporan Praktikum Fisika" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Deskripsi Singkat</label>
-          <textarea id="input-info-deskripsi" rows="3" placeholder="Tuliskan rincian tugas atau informasi..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+          <textarea id="in-tugas-desc" rows="3" required="" placeholder="Detail tugas atau informasi penting..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('modal-pengumuman')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-        <button onclick="addInfo()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Simpan</button>
-      </div>
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-pengumuman')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold">Publikasikan</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- ==================== MODAL TAMBAH SISWA ==================== -->
-  <div id="modal-siswa" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+  <!-- Modal Tambah Transaksi Kas -->
+  <div id="modal-kas" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">Tambah Anggota Kelas</h3>
-        <button onclick="closeModal('modal-siswa')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
+        <h3 class="text-lg font-extrabold text-slate-900">Catat Transaksi Kas</h3>
+        <button onclick="closeModal('modal-kas')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="space-y-3">
+      <form onsubmit="addKas(event)" class="space-y-3">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Transaksi</label>
+            <select id="in-kas-jenis" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="masuk">Pemasukan (+)</option>
+              <option value="keluar">Pengeluaran (-)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
+            <input id="in-kas-tanggal" type="date" required="" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          </div>
+/div&gt;
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap</label>
-          <input id="input-siswa-nama" type="text" placeholder="Nama lengkap siswa" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Kelamin</label>
-          <select id="input-siswa-jk" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            <option value="L">Laki-laki (L)</option>
-            <option value="P">Perempuan (P)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Jabatan / Peran</label>
-          <input id="input-siswa-jabatan" type="text" value="Anggota" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('modal-siswa')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-        <button onclick="addSiswa()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-700">Tambah Siswa</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL TAMBAH KAS ==================== -->
-  <div id="modal-kas" class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 class="font-extrabold text-lg text-slate-900">Catat Transaksi Kas</h3>
-        <button onclick="closeModal('modal-kas')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
-      </div>
-      <div class="space-y-3">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Transaksi</label>
-          <select id="input-kas-jenis" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            <option value="masuk">Pemasukan (+)</option>
-            <option value="keluar">Pengeluaran (-)</option>
-          </select>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp)</label>
+          <input id="in-kas-nominal" type="number" min="500" step="500" required="" placeholder="50000" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
         </div>
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Keterangan</label>
-          <input id="input-kas-ket" type="text" placeholder="Contoh: Iuran Kas Mingguan / Beli Spidol" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <input id="in-kas-ket" type="text" required="" placeholder="Contoh: Iuran Kas Mingguan / Beli Spidol" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nominal (Rp)</label>
-          <input id="input-kas-nominal" type="number" placeholder="10000" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal('modal-kas')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Simpan Transaksi</button>
         </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label>
-          <input id="input-kas-tanggal" type="text" value="30 Nov 2026" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-        </div>
-      </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button onclick="closeModal('modal-kas')" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Batal</button>
-        <button onclick="addKas()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700">Simpan Transaksi</button>
-      </div>
-    </div>
+      
+    </div></form>
   </div>
 
+  <!-- ==================== SCRIPT APLIKASI ==================== -->
   <script>
-    const STORAGE_KEY = 'portal_kelas_ixa_v1';
+    const STORAGE_KEY = 'portal_kelas_digital_v1';
 
-    const defaultState = {
+    const DEFAULT_DATA = {
       settings: {
-        className: 'IX A',
+        className: 'XII IPA 1',
         academicYear: 'Tahun Ajaran 2026/2027',
-        homeroom: 'Ika Lauziyah S.Pd.I',
+        homeroom: 'Dra. Siti Rahmawati, M.Pd.',
         room: 'Gedung B - Lt. 2'
       },
-      jadwal: {
-        Senin: [
-          { jam: '07:00 - 07:45', mapel: 'Upacara Bendera & Pembinaan Wali Kelas', guru: 'Ika Lauziyah S.Pd.I' },
-          { jam: '07:45 - 09:15', mapel: 'Matematika', guru: 'Ahmad Fauzi, S.Pd' },
-          { jam: '09:30 - 11:00', mapel: 'Bahasa Indonesia', guru: 'Siti Aminah, M.Pd' },
-          { jam: '11:00 - 12:30', mapel: 'Pendidikan Agama Islam', guru: 'Ika Lauziyah S.Pd.I' }
-        ],
-        Selasa: [
-          { jam: '07:00 - 08:30', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Budi Santoso, S.Si' },
-          { jam: '08:30 - 10:00', mapel: 'Bahasa Inggris', guru: 'Rina Marlina, S.Pd' },
-          { jam: '10:15 - 11:45', mapel: 'Pendidikan Pancasila', guru: 'Dedi Kurniawan, S.Pd' },
-          { jam: '11:45 - 13:00', mapel: 'Informatika', guru: 'Rizky Pratama, S.Kom' }
-        ],
-        Rabu: [
-          { jam: '07:00 - 08:30', mapel: 'Ilmu Pengetahuan Sosial (IPS)', guru: 'Nurul Hidayah, S.Pd' },
-          { jam: '08:30 - 10:00', mapel: 'Matematika', guru: 'Ahmad Fauzi, S.Pd' },
-          { jam: '10:15 - 11:45', mapel: 'Seni Budaya', guru: 'Dewi Lestari, S.Sn' },
-          { jam: '11:45 - 13:00', mapel: 'Bimbingan Konseling', guru: 'Hendra Wijaya, S.Pd' }
-        ],
-        Kamis: [
-          { jam: '07:00 - 08:30', mapel: 'PJOK', guru: 'Fajar Nugroho, S.Or' },
-          { jam: '08:30 - 10:00', mapel: 'Bahasa Inggris', guru: 'Rina Marlina, S.Pd' },
-          { jam: '10:15 - 11:45', mapel: 'Ilmu Pengetahuan Alam (IPA)', guru: 'Budi Santoso, S.Si' },
-          { jam: '11:45 - 13:00', mapel: 'Bahasa Jawa', guru: 'Sri Wahyuni, S.Pd' }
-        ],
-        Jumat: [
-          { jam: '07:00 - 07:45', mapel: 'Jumat Bersih & Literasi Pagi', guru: 'Tim Kesiswaan' },
-          { jam: '07:45 - 09:15', mapel: 'Bahasa Indonesia', guru: 'Siti Aminah, M.Pd' },
-          { jam: '09:30 - 11:00', mapel: 'Prakarya & Proyek P5', guru: 'Tim Fasilitator P5' }
-        ]
-      },
-      piket: {
-        Senin: ['Akbar', 'Alam', 'Fellix', 'Seis', 'Anggi', 'Keiysha', 'Salma'],
-        Selasa: ['Fidan', 'Airo', 'Damar', 'Keyro', 'Reza', 'Angel', 'Nida'],
-        Rabu: ['Bagas', 'Charis', 'Satria', 'Azza', 'Safa', 'Syahla'],
-        Kamis: ['Jesclien', 'Lucky', 'Faris', 'Habib', 'Dhia', 'Zahra', 'Faza'],
-        Jumat: ['Fristan', 'Tegar', 'Naja', 'Naura', 'Shifa', 'Syakira'],
       siswa: [
-        { nama: 'Alam', jk: 'L', jabatan: 'Ketua Kelas' },
-        { nama: 'Angel', jk: 'P', jabatan: 'Wakil Ketua' },
-        { nama: 'Lucky', jk: 'L', jabatan: 'Sekretaris 1' },
-        { nama: 'Syakira', jk: 'P', jabatan: 'Sekretaris 2' },
-        { nama: 'Jesclien', jk: 'L', jabatan: 'Bendahara 1' },
-        { nama: 'Nida', jk: 'P', jabatan: 'Bendahara 2' },
-        { nama: 'Fidan', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Seis', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Airo', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Tegar', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Anggi', jk: 'p', jabatan: 'Anggota' },
-        { nama: 'Azza', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Bagas', jk: 'L', jabatan: 'Anggota' }, 
-        { nama: 'Charis', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Dhia', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Fryztan', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Syahla', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Felix', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Naja', jk: 'L', jabatan: 'Anggota' }
-        { nama: 'Damar', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Akbar', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Faris', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Habib', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Keyro', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Reza', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Keiysha', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Naura', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Zahra', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Safa', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Salma', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Satria', jk: 'L', jabatan: 'Anggota' },
-        { nama: 'Shifa', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Syakira', jk: 'P', jabatan: 'Anggota' },
-        { nama: 'Faza', jk: 'P', jabatan: 'Anggota' },
-        
-        
+        { id: 1, nama: 'Ahmad Fauzan Pratama', nis: '24251001', jk: 'L', jabatan: 'Ketua Kelas', hp: '0812-3456-7801' },
+        { id: 2, nama: 'Dhiya Amira Fillah', nis: '24251002', jk: 'P', jabatan: 'Wakil Ketua', hp: '0812-3456-7802' },
+        { id: 3, nama: 'Nabila Putri Zahra', nis: '24251003', jk: 'P', jabatan: 'Sekretaris 1', hp: '0812-3456-7803' },
+        { id: 4, nama: 'Rizky Ramadhan', nis: '24251004', jk: 'L', jabatan: 'Bendahara 1', hp: '0812-3456-7804' },
+        { id: 5, nama: 'Salsabila Khairunnisa', nis: '24251005', jk: 'P', jabatan: 'Seksi Kebersihan', hp: '0812-3456-7805' },
+        { id: 6, nama: 'Bagas Saputra', nis: '24251006', jk: 'L', jabatan: 'Anggota', hp: '0812-3456-7806' }
       ],
-      info: [
-        {
-          id: 1,
-          kategori: 'Tugas',
-          judul: 'Matematika — Latihan Persamaan Kuadrat',
-          tenggat: 'Rabu, 2 Desember 2026',
-          deskripsi: 'Kerjakan soal halaman 78 nomor 1 sampai 10 di buku tugas lengkap dengan cara penyelesaiannya.'
-        },
-        {
-          id: 2,
-          kategori: 'Pengumuman',
-          judul: 'Persiapan Class Meeting Semester Ganjil',
-          tenggat: 'Jumat, 4 Desember 2026',
-          deskripsi: 'Perwakilan lomba futsal, catur, dan poster digital harap menyetorkan nama ke Ketua Kelas.'
-        },
-        {
-          id: 3,
-          kategori: 'Ulangan',
-          judul: 'Penilaian Harian IPA Bab Listrik Dinamis',
-          tenggat: 'Kamis, 3 Desember 2026',
-          deskripsi: 'Pelajari rangkaian seri-paralel serta perhitungan daya listrik.'
-        }
+      jadwal: [
+        { id: 1, hari: 'Senin', mapel: 'Upacara & Pembinaan Wali Kelas', jam: '07:00 - 07:45', guru: 'Dra. Siti Rahmawati' },
+        { id: 2, hari: 'Senin', mapel: 'Matematika Peminatan', jam: '07:45 - 09:15', guru: 'Hendra Wijaya, S.Pd.' },
+        { id: 3, hari: 'Senin', mapel: 'Fisika', jam: '09:30 - 11:00', guru: 'Drs. Bambang Sutrisno' },
+        { id: 4, hari: 'Selasa', mapel: 'Kimia', jam: '07:00 - 08:30', guru: 'Rina Marlina, M.Si.' },
+        { id: 5, hari: 'Selasa', mapel: 'Bahasa Inggris', jam: '08:30 - 10:00', guru: 'Dian Puspita, S.Pd.' },
+        { id: 6, hari: 'Rabu', mapel: 'Biologi', jam: '07:00 - 08:30', guru: 'Dra. Siti Rahmawati' },
+        { id: 7, hari: 'Rabu', mapel: 'Bahasa Indonesia', jam: '08:30 - 10:00', guru: 'Agus Salim, M.Pd.' },
+        { id: 8, hari: 'Kamis', mapel: 'Matematika Wajib', jam: '07:00 - 08:30', guru: 'Hendra Wijaya, S.Pd.' },
+        { id: 9, hari: 'Kamis', mapel: 'Sejarah Indonesia', jam: '08:30 - 10:00', guru: 'Sri Wahyuni, S.Pd.' },
+        { id: 10, hari: 'Jumat', mapel: 'Pendidikan Agama & Budi Pekerti', jam: '07:00 - 08:30', guru: 'Ust. Mahmudin, S.Ag.' },
+        { id: 11, hari: 'Jumat', mapel: 'PJOK / Olahraga', jam: '08:45 - 10:15', guru: 'Riko Santoso, S.Or.' }
+      ],
+      piket: {
+        Senin: ['Ahmad Fauzan', 'Nabila Putri', 'Bagas Saputra'],
+        Selasa: ['Dhiya Amira', 'Rizky Ramadhan', 'Salsabila K.'],
+        Rabu: ['Ahmad Fauzan', 'Dhiya Amira', 'Bagas Saputra'],
+        Kamis: ['Nabila Putri', 'Rizky Ramadhan', 'Salsabila K.'],
+        Jumat: ['Seluruh Pengurus & Anggota Piket Bergilir']
+      },
+      tugas: [
+        { id: 1, kategori: 'Tugas', judul: 'Latihan Soal Integral Tentu', desc: 'Kerjakan LKS halaman 42 nomor 1–10 di buku tugas.', deadline: '2026-12-02', done: false },
+        { id: 2, kategori: 'Ulangan', judul: 'Kuis Harian Hukum Faraday', desc: 'Pelajari bab induksi elektromagnetik dan rumus fluks magnet.', deadline: '2026-12-04', done: false },
+        { id: 3, kategori: 'Pengumuman', judul: 'Classmeeting Akhir Semester', desc: 'Persiapkan perwakilan tim futsal, basket, dan lomba poster digital.', deadline: '2026-12-10', done: false }
       ],
       kas: [
-        { id: 1, tanggal: '02 Nov 2026', keterangan: 'Saldo Awal Kas Bulan November', jenis: 'masuk', nominal: 250000 },
-        { id: 2, tanggal: '09 Nov 2026', keterangan: 'Iuran Kas Mingguan (32 Siswa)', jenis: 'masuk', nominal: 160000 },
-        { id: 3, tanggal: '14 Nov 2026', keterangan: 'Beli Spidol Boardmarker & Penghapus', jenis: 'keluar', nominal: 35000 },
-        { id: 4, tanggal: '23 Nov 2026', keterangan: 'Iuran Kas Mingguan (30 Siswa)', jenis: 'masuk', nominal: 150000 },
-        { id: 5, tanggal: '26 Nov 2026', keterangan: 'Beli Sapu Lantai & Kemoceng', jenis: 'keluar', nominal: 45000 }
+        { id: 1, tanggal: '2026-11-02', ket: 'Saldo Awal Kas Semester Ganjil', jenis: 'masuk', nominal: 350000 },
+        { id: 2, tanggal: '2026-11-10', ket: 'Iuran Kas Mingguan (30 Siswa)', jenis: 'masuk', nominal: 150000 },
+        { id: 3, tanggal: '2026-11-15', ket: 'Pembelian Spidol Boardmarker & Penghapus', jenis: 'keluar', nominal: 45000 },
+        { id: 4, tanggal: '2026-11-22', ket: 'Fotokopi Modul Latihan Ujian', jenis: 'keluar', nominal: 60000 }
       ]
     };
 
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY)) || structuredClone(defaultState);
-    let selectedDay = 'Senin';
+    let appState = loadData();
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
-    function formatRupiah(num) {
-      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
+    function saveData() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      renderAll();
     }
 
-    function showToast(msg, type = 'success') {
+    function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       const el = document.createElement('div');
-      const colors = type === 'danger'
+      const colors = type === 'success'
+        ? 'bg-emerald-600 text-white'
+        : type === 'danger'
         ? 'bg-rose-600 text-white'
         : 'bg-slate-900 text-white';
       el.className = `${colors} px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto page-enter`;
-      el.innerHTML = `<i class="fa-solid ${type === 'danger' ? 'fa-circle-exclamation' : 'fa-circle-check'} text-emerald-400"></i> <span>${msg}</span>`;
+      el.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>${message}</span>`;
       container.appendChild(el);
       setTimeout(() => el.remove(), 3000);
     }
 
+    // Navigasi Multi-Halaman
     function navigateTo(pageId) {
       document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById(`page-${pageId}`);
+      const target = document.getElementById('page-' + pageId);
       if (target) {
         target.classList.remove('hidden');
         target.classList.remove('page-enter');
@@ -695,10 +1167,10 @@
       }
 
       document.querySelectorAll('.nav-link').forEach(btn => {
-        const isActive = btn.dataset.nav === pageId;
+        const isActive = btn.getAttribute('data-nav') === pageId;
         if (isActive) {
           btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-          btn.classList.remove('text-slate-600');
+          btn.classList.remove('text-slate-600', 'bg-slate-50', 'hover:bg-white', 'hover:text-slate-900');
         } else {
           btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
           btn.classList.add('text-slate-600');
@@ -725,156 +1197,154 @@
       m.classList.remove('flex');
     }
 
-    function applySettingsUI() {
-      const s = state.settings;
-      document.getElementById('nav-class-name').textContent = s.className;
-      document.getElementById('nav-academic-year').textContent = s.academicYear;
-      document.getElementById('hero-title').textContent = `Selamat Datang di Portal Kelas ${s.className}`;
-      document.getElementById('hero-homeroom').textContent = s.homeroom;
-      document.getElementById('hero-room').textContent = s.room;
-      document.getElementById('footer-class-name').textContent = s.className;
-
-      document.getElementById('set-class-name').value = s.className;
-      document.getElementById('set-academic-year').value = s.academicYear;
-      document.getElementById('set-homeroom').value = s.homeroom;
-      document.getElementById('set-room').value = s.room;
+    function formatRupiah(num) {
+      return 'Rp ' + Number(num || 0).toLocaleString('id-ID');
     }
 
-    function saveSettings() {
-      state.settings.className = document.getElementById('set-class-name').value.trim() || 'IX A';
-      state.settings.academicYear = document.getElementById('set-academic-year').value.trim() || 'Tahun Ajaran 2026/2027';
-      state.settings.homeroom = document.getElementById('set-homeroom').value.trim() || 'Ika Lauziyah S.Pd.I';
-      state.settings.room = document.getElementById('set-room').value.trim() || 'Gedung B - Lt. 2';
-      saveState();
-      applySettingsUI();
-      showToast('Pengaturan kelas berhasil disimpan');
+    // Render Identitas & Pengaturan
+    function renderIdentity() {
+      const { className, academicYear, homeroom, room } = appState.settings;
+      document.getElementById('nav-class-name').textContent = className;
+      document.getElementById('nav-academic-year').textContent = academicYear;
+      document.getElementById('hero-title').textContent = `Selamat Datang di Portal Kelas ${className}`;
+      document.getElementById('hero-homeroom').textContent = homeroom;
+      document.getElementById('hero-room').textContent = room;
+
+      document.getElementById('set-class-name').value = className;
+      document.getElementById('set-academic-year').value = academicYear;
+      document.getElementById('set-homeroom').value = homeroom;
+      document.getElementById('set-room').value = room;
     }
 
-    function resetPortalData() {
-      state = structuredClone(defaultState);
-      saveState();
-      renderAll();
-      showToast('Data portal dikembalikan ke awal');
-    }
-
+    // Render Beranda
     function renderBeranda() {
-      const hariAktif = 'Senin';
-      const jadwalHariIni = state.jadwal[hariAktif] || [];
-      const piketHariIni = state.piket[hariAktif] || [];
+      const total = appState.siswa.length;
+      const laki = appState.siswa.filter(s => s.jk === 'L').length;
+      const perempuan = appState.siswa.filter(s => s.jk === 'P').length;
+      document.getElementById('stat-total-siswa').textContent = `${total} Siswa`;
+      document.getElementById('stat-gender-siswa').textContent = `${laki} Laki-laki · ${perempuan} Perempuan`;
 
-      const totalMasuk = state.kas.filter(k => k.jenis === 'masuk').reduce((a, b) => a + b.nominal, 0);
-      const totalKeluar = state.kas.filter(k => k.jenis === 'keluar').reduce((a, b) => a + b.nominal, 0);
-      const saldo = totalMasuk - totalKeluar;
+      const activeTasks = appState.tugas.filter(t => !t.done);
+      document.getElementById('stat-tugas-aktif').textContent = `${activeTasks.length} Tugas`;
 
-      document.getElementById('stat-total-siswa').textContent = `${state.siswa.length} Siswa`;
-      document.getElementById('stat-total-tugas').textContent = `${state.info.length} Item`;
-      document.getElementById('stat-saldo-kas').textContent = formatRupiah(saldo);
-      document.getElementById('stat-piket-hari').textContent = `Regu ${hariAktif}`;
-      document.getElementById('stat-piket-anggota').textContent = `${piketHariIni.length} petugas piket`;
+      const masuk = appState.kas.filter(k => k.jenis === 'masuk').reduce((a, b) => a + Number(b.nominal), 0);
+      const keluar = appState.kas.filter(k => k.jenis === 'keluar').reduce((a, b) => a + Number(b.nominal), 0);
+      document.getElementById('stat-saldo-kas').textContent = formatRupiah(masuk - keluar);
 
-      document.getElementById('beranda-jadwal-hari').textContent = hariAktif;
-      document.getElementById('beranda-jadwal-list').innerHTML = jadwalHariIni.map((item, idx) => `
-        <div class="px-5 py-3.5 flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
-          <div class="flex items-center gap-3.5">
-            <span class="w-7 h-7 rounded-lg bg-indigo-50 text-indigo-600 font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
-            <div>
-              <p class="font-bold text-sm text-slate-900">${item.mapel}</p>
-              <p class="text-xs text-slate-500">${item.guru}</p>
+      const hariList = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const now = new Date();
+      const todayName = hariList[now.getDay()];
+      const activeDay = appState.piket[todayName] ? todayName : 'Senin';
+      document.getElementById('stat-piket-hari').textContent = activeDay;
+      document.getElementById('stat-piket-count').textContent = `${appState.piket[activeDay].length} petugas piket`;
+
+      renderBerandaSchedule();
+
+      const tasksContainer = document.getElementById('beranda-tasks-list');
+      if (activeTasks.length === 0) {
+        tasksContainer.innerHTML = `<p class="text-xs text-slate-400 italic py-4 text-center">Semua tugas sudah selesai!</p>`;
+      } else {
+        tasksContainer.innerHTML = activeTasks.slice(0, 3).map(t => `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-100 text-indigo-700">${t.kategori}</span>
+              <span class="text-[11px] font-semibold text-slate-400">${t.deadline}</span>
+            </div>
+            <p class="text-xs font-bold text-slate-800">${t.judul}</p>
+            <p class="text-[11px] text-slate-500 line-clamp-2">${t.desc}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    function renderBerandaSchedule() {
+      const day = document.getElementById('beranda-day-select').value;
+      const items = appState.jadwal.filter(j => j.hari === day);
+      const container = document.getElementById('beranda-schedule-list');
+      if (items.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-400 py-6 text-center">Belum ada jadwal untuk hari ${day}.</p>`;
+        return;
+      }
+      container.innerHTML = items.map(item => `
+        <div class="py-3 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs sm:text-sm font-bold text-slate-800">${item.mapel}</p>
+            <p class="text-xs text-slate-500">${item.guru}</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold shrink-0">${item.jam}</span>
+        </div>
+      `).join('');
+    }
+
+    // Render Jadwal & Piket
+    function renderJadwal() {
+      const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+      const grid = document.getElementById('jadwal-grid');
+      grid.innerHTML = days.map(day => {
+        const list = appState.jadwal.filter(j => j.hari === day);
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 class="font-extrabold text-base text-indigo-700">${day}</h3>
+              <span class="text-[11px] font-bold text-slate-400">${list.length} Mapel</span>
+            </div>
+            <div class="space-y-2.5">
+              ${list.length === 0 ? '<p class="text-xs text-slate-400 italic">Kosong</p>' : list.map(j => `
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-bold text-slate-800">${j.mapel}</p>
+                    <p class="text-[11px] text-slate-500">${j.jam} · ${j.guru}</p>
+                  </div>
+                  <button onclick="deleteJadwal(${j.id})" class="text-slate-400 hover:text-rose-600 text-xs p-1" title="Hapus">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              `).join('')}
             </div>
           </div>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 shrink-0">${item.jam}</span>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
-      document.getElementById('beranda-info-list').innerHTML = state.info.slice(0, 3).map(item => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/60 space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">${item.kategori}</span>
-            <span class="text-[11px] text-slate-400">${item.tenggat}</span>
-          </div>
-          <p class="font-bold text-xs text-slate-900">${item.judul}</p>
-          <p class="text-xs text-slate-500 line-clamp-2">${item.deskripsi}</p>
+      const piketGrid = document.getElementById('piket-grid');
+      piketGrid.innerHTML = days.map(day => `
+        <div class="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 space-y-2">
+          <p class="text-xs font-extrabold uppercase tracking-wider text-amber-800">${day}</p>
+          <ul class="space-y-1 text-xs text-slate-700 font-medium">
+            ${(appState.piket[day] || []).map(nama => `<li>• ${nama}</li>`).join('')}
+          </ul>
         </div>
-      `).join('');
-
-      document.getElementById('beranda-piket-list').innerHTML = piketHariIni.map(nama => `
-        <span class="px-3 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-200/80 text-xs font-semibold">${nama}</span>
       `).join('');
     }
 
-    function renderJadwalPage() {
-      const days = Object.keys(state.jadwal);
-      document.getElementById('day-selector').innerHTML = days.map(day => `
-        <button onclick="selectDay('${day}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${selectedDay === day ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}">
-          ${day}
-        </button>
-      `).join('');
-
-      document.getElementById('jadwal-selected-title').textContent = `Jadwal Hari ${selectedDay}`;
-      document.getElementById('piket-selected-title').textContent = `Regu Piket ${selectedDay}`;
-
-      const list = state.jadwal[selectedDay] || [];
-      document.getElementById('jadwal-detail-list').innerHTML = list.map((item, i) => `
-        <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 hover:bg-slate-50/80 transition">
-          <div class="flex items-start sm:items-center gap-3.5">
-            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 font-extrabold text-xs flex items-center justify-center shrink-0">${i + 1}</div>
-            <div>
-              <p class="font-bold text-sm text-slate-900">${item.mapel}</p>
-              <p class="text-xs text-slate-500"><i class="fa-regular fa-user mr-1"></i> ${item.guru}</p>
-            </div>
-          </div>
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold w-fit">
-            <i class="fa-regular fa-clock text-indigo-600"></i> ${item.jam}
-          </span>
-        </div>
-      `).join('');
-
-      const piketList = state.piket[selectedDay] || [];
-      document.getElementById('piket-detail-list').innerHTML = piketList.map((nama, idx) => `
-        <li class="flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/60 text-xs font-bold text-slate-800">
-          <span>${idx + 1}. ${nama}</span>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Aktif</span>
-        </li>
-      `).join('');
-    }
-
-    function selectDay(day) {
-      selectedDay = day;
-      renderJadwalPage();
-    }
-
+    // Render Data Siswa
     function renderSiswa() {
-      const keyword = (document.getElementById('search-siswa').value || '').toLowerCase();
-      const pengurus = state.siswa.filter(s => s.jabatan.toLowerCase() !== 'anggota').slice(0, 4);
-
-      document.getElementById('pengurus-grid').innerHTML = pengurus.map(p => `
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex items-center gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-extrabold text-sm shrink-0">
-            ${p.nama.charAt(0)}
-          </div>
-          <div class="min-w-0">
-            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-600">${p.jabatan}</span>
-            <p class="font-bold text-sm text-slate-900 truncate">${p.nama}</p>
-          </div>
-        </div>
-      `).join('');
-
-      const filtered = state.siswa.filter(s =>
-        s.nama.toLowerCase().includes(keyword) || s.jabatan.toLowerCase().includes(keyword)
+      const query = (document.getElementById('search-siswa').value || '').toLowerCase();
+      const filtered = appState.siswa.filter(s =>
+        s.nama.toLowerCase().includes(query) ||
+        s.nis.toLowerCase().includes(query) ||
+        s.jabatan.toLowerCase().includes(query)
       );
 
-      document.getElementById('siswa-table-body').innerHTML = filtered.map((s, idx) => `
+      const tbody = document.getElementById('siswa-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-400">Tidak ada data siswa yang cocok.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((s, idx) => `
         <tr class="hover:bg-slate-50/80 transition">
-          <td class="py-3.5 px-5 font-semibold text-slate-500">${idx + 1}</td>
-          <td class="py-3.5 px-5 font-bold text-slate-900">${s.nama}</td>
-          <td class="py-3.5 px-5">
-            <span class="px-2 py-0.5 rounded-md text-xs font-bold ${s.jk === 'L' ? 'bg-indigo-50 text-indigo-700' : 'bg-rose-50 text-rose-700'}">${s.jk}</span>
+          <td class="py-3 px-4 font-bold text-slate-500">${idx + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${s.nama}</td>
+          <td class="py-3 px-4 text-slate-600">${s.nis}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${s.jk === 'L' ? 'bg-sky-100 text-sky-700' : 'bg-rose-100 text-rose-700'}">${s.jk}</span>
           </td>
-          <td class="py-3.5 px-5">
-            <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${s.jabatan !== 'Anggota' ? 'bg-amber-50 text-amber-800 border border-amber-200/80' : 'bg-slate-100 text-slate-600'}">${s.jabatan}</span>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${s.jabatan !== 'Anggota' ? 'bg-indigo-100 text-indigo-700' : 'bg-slate-100 text-slate-600'}">${s.jabatan}</span>
           </td>
-          <td class="py-3.5 px-5 text-right">
-            <button onclick="deleteSiswa(${idx})" class="text-slate-400 hover:text-rose-600 transition text-xs" title="Hapus">
+          <td class="py-3 px-4 text-slate-600">${s.hp || '-'}</td>
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteSiswa(${s.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold transition">
               <i class="fa-solid fa-trash"></i>
             </button>
           </td>
@@ -882,107 +1352,64 @@
       `).join('');
     }
 
-    function addSiswa() {
-      const nama = document.getElementById('input-siswa-nama').value.trim();
-      const jk = document.getElementById('input-siswa-jk').value;
-      const jabatan = document.getElementById('input-siswa-jabatan').value.trim() || 'Anggota';
-      if (!nama) return showToast('Nama siswa wajib diisi', 'danger');
-
-      state.siswa.push({ nama, jk, jabatan });
-      saveState();
-      document.getElementById('input-siswa-nama').value = '';
-      closeModal('modal-siswa');
-      renderAll();
-      showToast('Siswa baru berhasil ditambahkan');
-    }
-
-    function deleteSiswa(index) {
-      state.siswa.splice(index, 1);
-      saveState();
-      renderAll();
-      showToast('Data siswa dihapus');
-    }
-
+    // Render Tugas & Info
     function renderTugas() {
-      const badgeStyles = {
-        Tugas: 'bg-amber-100 text-amber-800',
-        Pengumuman: 'bg-indigo-100 text-indigo-700',
-        Ulangan: 'bg-rose-100 text-rose-700'
-      };
+      const grid = document.getElementById('tugas-list-grid');
+      if (appState.tugas.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl text-center text-xs text-slate-400 border border-slate-200/80">Belum ada tugas atau pengumuman.</div>`;
+        return;
+      }
 
-      document.getElementById('tugas-grid').innerHTML = state.info.map(item => `
-        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm flex flex-col justify-between gap-4">
-          <div class="space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badgeStyles[item.kategori] || 'bg-slate-100 text-slate-700'}">${item.kategori}</span>
-              <button onclick="deleteInfo(${item.id})" class="text-slate-400 hover:text-rose-600 text-xs" title="Hapus">
-                <i class="fa-solid fa-trash"></i>
-              </button>
+      grid.innerHTML = appState.tugas.map(t => `
+        <div class="bg-white rounded-2xl border ${t.done ? 'border-emerald-200/90 bg-emerald-50/25' : 'border-slate-200/80'} shadow-sm p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${t.kategori === 'Ulangan' ? 'bg-rose-100 text-rose-700' : t.kategori === 'Pengumuman' ? 'bg-amber-100 text-amber-800' : 'bg-indigo-100 text-indigo-700'}">${t.kategori}</span>
+              <span class="text-xs font-semibold text-slate-400"><i class="fa-regular fa-calendar mr-1"></i>${t.deadline}</span>
             </div>
-            <h3 class="font-bold text-base text-slate-900 leading-snug">${item.judul}</h3>
-            <p class="text-xs text-slate-600 leading-relaxed">${item.deskripsi}</p>
+            <h3 class="font-extrabold text-base text-slate-900 ${t.done ? 'line-through text-slate-400' : ''}">${t.judul}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${t.desc}</p>
           </div>
-          <div class="pt-3 border-t border-slate-100 flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-            <i class="fa-regular fa-calendar text-indigo-600"></i>
-            <span>${item.tenggat}</span>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <button onclick="toggleTugas(${t.id})" class="text-xs font-bold ${t.done ? 'text-emerald-600' : 'text-indigo-600'} hover:underline">
+              <i class="fa-solid ${t.done ? 'fa-circle-check' : 'fa-circle'} mr-1"></i> ${t.done ? 'Selesai' : 'Tandai Selesai'}
+            </button>
+            <button onclick="deleteTugas(${t.id})" class="text-xs text-rose-500 hover:text-rose-700 font-bold">Hapus</button>
           </div>
         </div>
       `).join('');
     }
 
-    function addInfo() {
-      const kategori = document.getElementById('input-info-kategori').value;
-      const judul = document.getElementById('input-info-judul').value.trim();
-      const tenggat = document.getElementById('input-info-tenggat').value.trim() || 'Segera';
-      const deskripsi = document.getElementById('input-info-deskripsi').value.trim();
-      if (!judul) return showToast('Judul wajib diisi', 'danger');
-
-      state.info.unshift({
-        id: Date.now(),
-        kategori,
-        judul,
-        tenggat,
-        deskripsi: deskripsi || 'Tidak ada keterangan tambahan.'
-      });
-      saveState();
-      document.getElementById('input-info-judul').value = '';
-      document.getElementById('input-info-tenggat').value = '';
-      document.getElementById('input-info-deskripsi').value = '';
-      closeModal('modal-pengumuman');
-      renderAll();
-      showToast('Informasi baru berhasil dipublikasikan');
-    }
-
-    function deleteInfo(id) {
-      state.info = state.info.filter(i => i.id !== id);
-      saveState();
-      renderAll();
-      showToast('Item berhasil dihapus');
-    }
-
+    // Render Kas Kelas
     function renderKas() {
-      const totalMasuk = state.kas.filter(k => k.jenis === 'masuk').reduce((a, b) => a + b.nominal, 0);
-      const totalKeluar = state.kas.filter(k => k.jenis === 'keluar').reduce((a, b) => a + b.nominal, 0);
-      const saldo = totalMasuk - totalKeluar;
+      const masuk = appState.kas.filter(k => k.jenis === 'masuk').reduce((a, b) => a + Number(b.nominal), 0);
+      const keluar = appState.kas.filter(k => k.jenis === 'keluar').reduce((a, b) => a + Number(b.nominal), 0);
+      const saldo = masuk - keluar;
 
-      document.getElementById('kas-total-masuk').textContent = formatRupiah(totalMasuk);
-      document.getElementById('kas-total-keluar').textContent = formatRupiah(totalKeluar);
+      document.getElementById('kas-total-masuk').textContent = formatRupiah(masuk);
+      document.getElementById('kas-total-keluar').textContent = formatRupiah(keluar);
       document.getElementById('kas-saldo-akhir').textContent = formatRupiah(saldo);
 
-      document.getElementById('kas-table-body').innerHTML = state.kas.map(k => `
+      const tbody = document.getElementById('kas-table-body');
+      if (appState.kas.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">Belum ada catatan transaksi.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = appState.kas.map(k => `
         <tr class="hover:bg-slate-50/80 transition">
-          <td class="py-3.5 px-5 text-xs font-semibold text-slate-500">${k.tanggal}</td>
-          <td class="py-3.5 px-5 font-bold text-slate-900">${k.keterangan}</td>
-          <td class="py-3.5 px-5">
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${k.jenis === 'masuk' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}">
+          <td class="py-3 px-4 text-slate-600 font-medium">${k.tanggal}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${k.ket}</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${k.jenis === 'masuk' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}">
               ${k.jenis === 'masuk' ? 'Pemasukan' : 'Pengeluaran'}
             </span>
           </td>
-          <td class="py-3.5 px-5 text-right font-extrabold ${k.jenis === 'masuk' ? 'text-emerald-600' : 'text-rose-600'}">
+          <td class="py-3 px-4 font-extrabold ${k.jenis === 'masuk' ? 'text-emerald-600' : 'text-rose-600'}">
             ${k.jenis === 'masuk' ? '+' : '-'} ${formatRupiah(k.nominal)}
           </td>
-          <td class="py-3.5 px-5 text-right">
-            <button onclick="deleteKas(${k.id})" class="text-slate-400 hover:text-rose-600 text-xs" title="Hapus">
+          <td class="py-3 px-4 text-center">
+            <button onclick="deleteKas(${k.id})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-xs font-bold">
               <i class="fa-solid fa-trash"></i>
             </button>
           </td>
@@ -990,45 +1417,134 @@
       `).join('');
     }
 
-    function addKas() {
-      const jenis = document.getElementById('input-kas-jenis').value;
-      const keterangan = document.getElementById('input-kas-ket').value.trim();
-      const nominal = parseInt(document.getElementById('input-kas-nominal').value, 10);
-      const tanggal = document.getElementById('input-kas-tanggal').value.trim() || 'Hari ini';
+    // CRUD Actions
+    function addSiswa(e) {
+      e.preventDefault();
+      appState.siswa.push({
+        id: Date.now(),
+        nama: document.getElementById('in-siswa-nama').value.trim(),
+        nis: document.getElementById('in-siswa-nis').value.trim(),
+        jk: document.getElementById('in-siswa-jk').value,
+        jabatan: document.getElementById('in-siswa-jabatan').value.trim(),
+        hp: document.getElementById('in-siswa-hp').value.trim()
+      });
+      e.target.reset();
+      closeModal('modal-siswa');
+      saveData();
+      showToast('Data siswa berhasil ditambahkan', 'success');
+    }
 
-      if (!keterangan || !nominal || nominal <= 0) {
-        return showToast('Lengkapi keterangan dan nominal transaksi', 'danger');
-      }
+    function deleteSiswa(id) {
+      appState.siswa = appState.siswa.filter(s => s.id !== id);
+      saveData();
+      showToast('Data siswa dihapus', 'danger');
+    }
 
-      state.kas.unshift({ id: Date.now(), tanggal, keterangan, jenis, nominal });
-      saveState();
-      document.getElementById('input-kas-ket').value = '';
-      document.getElementById('input-kas-nominal').value = '';
+    function addJadwal(e) {
+      e.preventDefault();
+      appState.jadwal.push({
+        id: Date.now(),
+        hari: document.getElementById('in-jadwal-hari').value,
+        mapel: document.getElementById('in-jadwal-mapel').value.trim(),
+        jam: document.getElementById('in-jadwal-jam').value.trim(),
+        guru: document.getElementById('in-jadwal-guru').value.trim()
+      });
+      e.target.reset();
+      closeModal('modal-jadwal');
+      saveData();
+      showToast('Jadwal pelajaran ditambahkan', 'success');
+    }
+
+    function deleteJadwal(id) {
+      appState.jadwal = appState.jadwal.filter(j => j.id !== id);
+      saveData();
+      showToast('Jadwal dihapus', 'danger');
+    }
+
+    function addTugas(e) {
+      e.preventDefault();
+      appState.tugas.unshift({
+        id: Date.now(),
+        kategori: document.getElementById('in-tugas-kategori').value,
+        deadline: document.getElementById('in-tugas-deadline').value,
+        judul: document.getElementById('in-tugas-judul').value.trim(),
+        desc: document.getElementById('in-tugas-desc').value.trim(),
+        done: false
+      });
+      e.target.reset();
+      closeModal('modal-pengumuman');
+      saveData();
+      showToast('Tugas/pengumuman berhasil dipublikasikan', 'success');
+    }
+
+    function toggleTugas(id) {
+      const t = appState.tugas.find(item => item.id === id);
+      if (t) t.done = !t.done;
+      saveData();
+    }
+
+    function deleteTugas(id) {
+      appState.tugas = appState.tugas.filter(t => t.id !== id);
+      saveData();
+      showToast('Item dihapus', 'danger');
+    }
+
+    function addKas(e) {
+      e.preventDefault();
+      appState.kas.unshift({
+        id: Date.now(),
+        jenis: document.getElementById('in-kas-jenis').value,
+        tanggal: document.getElementById('in-kas-tanggal').value,
+        nominal: Number(document.getElementById('in-kas-nominal').value),
+        ket: document.getElementById('in-kas-ket').value.trim()
+      });
+      e.target.reset();
       closeModal('modal-kas');
-      renderAll();
-      showToast('Transaksi kas berhasil dicatat');
+      saveData();
+      showToast('Transaksi kas berhasil dicatat', 'success');
     }
 
     function deleteKas(id) {
-      state.kas = state.kas.filter(k => k.id !== id);
-      saveState();
-      renderAll();
-      showToast('Transaksi kas dihapus');
+      appState.kas = appState.kas.filter(k => k.id !== id);
+      saveData();
+      showToast('Transaksi dihapus', 'danger');
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      appState.settings = {
+        className: document.getElementById('set-class-name').value.trim(),
+        academicYear: document.getElementById('set-academic-year').value.trim(),
+        homeroom: document.getElementById('set-homeroom').value.trim(),
+        room: document.getElementById('set-room').value.trim()
+      };
+      saveData();
+      showToast('Pengaturan kelas disimpan', 'success');
+    }
+
+    function resetDefaultData() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveData();
+      showToast('Seluruh data direset ke pengaturan awal');
     }
 
     function renderAll() {
-      applySettingsUI();
+      renderIdentity();
       renderBeranda();
-      renderJadwalPage();
+      renderJadwal();
       renderSiswa();
       renderTugas();
       renderKas();
     }
 
+    // Inisialisasi Tanggal & Render Awal
     document.addEventListener('DOMContentLoaded', () => {
+      const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+      document.getElementById('live-date-label').textContent = new Date().toLocaleDateString('id-ID', options);
       renderAll();
-      navigateTo('beranda');
     });
   </script>
-</body>
-</html>
+
+
+
+</div></body></html>
